@@ -77,13 +77,13 @@ export const BHAGWAL_KNOWLEDGE = [
   {
     category: "Religious places",
     title: "Chowk Bhagwal Khatm-e-Nabuwat",
-    names: ["تاجدارِ ختم نبوت ﷺ چوک بھگوال", "Khatm-e-Nabuwat Chowk"],
+    names: ["تاجدارِ ختم نبوت ﷺ چوک بھگوال", "Khatm-e-Nabuwat Chowk Bhagwal"],
     details: "A local chowk/landmark known as Tajdar-e-Khatm-e-Nabuwat ﷺ Chowk Bhagwal (تاجدارِ ختم نبوت ﷺ چوک بھگوال)."
   },
   {
     category: "Religious and community facilities",
     title: "Dharamshala Bhagwal",
-    names: ["دھرام شالہ", "Dharamshala"],
+    names: ["دھرم شالہ", "Dharamshala"],
     details: "A local place in Bhagwal known as Dharamshala."
   },
   {
