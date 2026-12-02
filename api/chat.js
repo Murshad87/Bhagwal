@@ -132,6 +132,15 @@ function directLocalAnswer(message, businesses = []) {
     return `The Bhagwal directory currently has ${names.length} active business listings: ${list}. These are businesses listed on the portal, not a complete count of every shop in the village.`;
   }
 
+  if (/\b(nearby|neighbou?r|neighobou?r|neighboring|surrounding|qareebi|qareeb|aas paas)\b|قریبی|آس پاس|پڑوسی/.test(normalized)) {
+    const nearby = ALL_LOCAL_KNOWLEDGE.find((item) => item.category === "Nearby villages");
+    if (nearby) {
+      if (inUrdu) return "بھگوال کے قریبی دیہات میں گلیانہ، گولڑہ ہاشم، کوٹلہ حاجی شاہ، جھانٹلہ، شوریاں، دھام، ڈھل گجر، لمّے شریف، چک بختاور، ملکاں اور جند شریف شامل ہیں۔ یہ پورٹل میں درج قریبی مقامات کی فہرست ہے۔";
+      if (inRoman) return "Bhagwal ke qareebi gaon mein Guliana, Golra Hashim, Kotla Haji Shah, Jhantla, Shorian, Dham, Dhal Gujjar, Lammay Sharif, Chak Bakhtawar, Malka aur Jand Sharif shamil hain. Yeh portal mein darj qareebi ilaqon ki fehrist hai.";
+      return nearby.details;
+    }
+  }
+
   if (/\b(m[\s-]?12|motorway)\b/.test(normalized)) {
     const roads = ALL_LOCAL_KNOWLEDGE.find((item) => /Roads serving Bhagwal/i.test(item.title));
     return roads?.details || "The Bhagwal project mentions M-12 (Kharian–Sambrial) as a nearby motorway project. Its current completion and traffic status have not been verified in the portal.";
