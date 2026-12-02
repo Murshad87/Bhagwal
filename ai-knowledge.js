@@ -29,8 +29,32 @@ export const BHAGWAL_KNOWLEDGE = [
   {
     category: "Religious places",
     title: "Jamia Masjid Gulzar-e-Madina Bhagwal",
-    names: ["مرکزی جامع مسجد گلزارِ مدینہ بھگوال", "Gulzar-e-Madina Mosque"],
-    details: "Known locally as Markazi Jamia Masjid Gulzar-e-Madina Bhagwal (مرکزی جامع مسجد گلزارِ مدینہ بھگوال)."
+    names: [
+      "مرکزی جامع مسجد گلزارِ مدینہ بھگوال",
+      "Gulzar-e-Madina Mosque",
+      "Gulzare Madina",
+      "Gulzar e Madina",
+      "Jamia Masjid Gulzare Madina",
+      "Markazi Jamia Masjid Gulzar Madina",
+      "Jamia Gulzar Madina"
+    ],
+    details: "Known locally as Markazi Jamia Masjid Gulzar-e-Madina Bhagwal (مرکزی جامع مسجد گلزارِ مدینہ بھگوال). Individual Google Maps location: https://maps.app.goo.gl/CA5WWvijKQndZLfE9."
+  },
+  {
+    category: "Religious places",
+    title: "Mosques documented in Bhagwal",
+    names: [
+      "Bhagwal mosques",
+      "mosques in Bhagwal",
+      "masjids in Bhagwal",
+      "masjid in Bhagwal",
+      "masjids",
+      "masjid",
+      "mosques",
+      "مساجد بھگوال",
+      "بھگوال کی مساجد"
+    ],
+    details: "The Bhagwal project currently documents seven named mosques: Markazi Jamia Masjid Gulzar-e-Madina, Madni Mosque (also known as Lehnday Aali Masjid), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra, and Masjid Mohammadia Ghousia. This is the number of mosques in the project reference list, not a confirmed complete count of every mosque in the village."
   },
   {
     category: "Religious places",
