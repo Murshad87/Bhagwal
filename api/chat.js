@@ -84,8 +84,11 @@ function findLocalKnowledge(message) {
   return ranked.filter((entry) => entry.score >= cutoff).slice(0, 4).map(({ item }) => item);
 }
 
-function directLocalAnswer(message, businesses = []) {
-  const normalized = message.toLocaleLowerCase();
+function directLocalAnswer(message, businesses = [], history = []) {
+  const followUp = /\\b(it|that|this|there|uske|iske|is ke|us ke|is bare|us bare|iske bare|uske bare)\\b/i.test(message);
+  const previousUserMessage = [...history].reverse().find((item) => item && item.role === "user" && typeof item.content === "string")?.content || "";
+  const lookupMessage = followUp && previousUserMessage ? `${previousUserMessage} ${message}` : message;
+  const normalized = lookupMessage.toLocaleLowerCase();
   const asksMap = /\b(map|maps|location|loction|directions|where|nearby|surrounding area|pin)\b/.test(normalized) ||
     /نقشہ|مقام|کہاں|قریبی|لوکیشن/.test(normalized);
   const asksCount = /\b(how many|how much|count|number|total|kitne|kitni|tadaad|taadad)\b/.test(normalized) ||
@@ -162,7 +165,7 @@ function directLocalAnswer(message, businesses = []) {
   // Prefer a relevant topic record; never let generic "Bhagwal" context beat a specific question.
   const topicWords = normalized.match(/[\p{L}\p{N}]+/gu) || [];
   const topicQuery = topicWords.filter((word) => !STOP_WORDS.has(word) && !["mein","ke","ki","ka","kya","bare","batao","hain","hai","aur","sath","aik","ek","konsi","konse","konsa","konsay"].includes(word));
-  const matches = findLocalKnowledge(message);
+  const matches = findLocalKnowledge(lookupMessage);
   if (matches.length && topicQuery.length) {
     const answer = matches.map((item) => {
       const hasMap = /https:\/\/maps\.app\.goo\.gl\//.test(item.details);
@@ -237,7 +240,7 @@ export default async function handler(req, res) {
     if (message.length > MAX_MESSAGE_LENGTH) return sendJson(res, 413, { error: `Please keep your message under ${MAX_MESSAGE_LENGTH} characters.` });
 
     const liveData = await loadBhagwalReferenceData();
-    const groundedAnswer = directLocalAnswer(message, liveData.businesses);
+    const groundedAnswer = directLocalAnswer(message, liveData.businesses, Array.isArray(body.history) ? body.history : []);
     // Return verified local answers directly. This prevents the language model from
     // replacing a precise village fact with unrelated generic context or an empty reply.
     if (groundedAnswer) {
