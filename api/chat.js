@@ -91,13 +91,19 @@ function directLocalAnswer(message) {
   const asksCount = /\b(how many|how much|count|number|total|kitne|kitni|tadaad|taadad)\b/.test(normalized) ||
     /کتنے|کتنی|تعداد/.test(normalized);
 
-  // Give a clear, qualified count from the current project list, not an invented village-wide total.
+  // Give a clear, qualified count from the current project list, in the user's language.
+  const asksUrduScript = /[\u0600-\u06FF]/.test(message);
+  const asksRomanUrdu = /\b(kitne|kitni|hain|mein|masjid|masajid|qabristan|qabaristan)\b/.test(normalized);
   if (asksCount && /masjid|masajid|mosque|مسجد|مساجد/.test(normalized)) {
-    return "The Bhagwal project currently lists seven named mosques: Markazi Jamia Masjid Gulzar-e-Madina, Madni Mosque (Lehnday Aali Masjid), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra, and Masjid Mohammadia Ghousia. This is the documented list, not a confirmed complete count of every mosque in the village.";
+    if (asksUrduScript) return "بھگوال کے پورٹل میں اس وقت 7 مساجد کے نام درج ہیں: مرکزی جامع مسجد گلزارِ مدینہ، مدنی مسجد (لہندے آلی مسجد)، جامع مسجد سیدنا حضرت بلال، مسجد عباس، مکی مسجد، مسجد نمرہ، اور مسجد محمدیہ غوثیہ۔ یہ پورٹل میں موجود فہرست ہے، گاؤں کی تمام مساجد کی حتمی تصدیق شدہ تعداد نہیں۔";
+    if (asksRomanUrdu) return "Bhagwal ke portal par filhal 7 masjidon ke naam darj hain: Markazi Jamia Masjid Gulzar-e-Madina, Madni Masjid (Lehnday Aali Masjid), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra aur Masjid Mohammadia Ghousia. Yeh portal ki mojooda fehrist hai, gaon ki tamam masjidon ki final tasdeeq shuda tadaad nahi.";
+    return "The Bhagwal portal currently lists seven named mosques: Markazi Jamia Masjid Gulzar-e-Madina, Madni Mosque (Lehnday Aali Masjid), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra, and Masjid Mohammadia Ghousia. This is the portal's current list, not a confirmed complete count of every mosque in the village.";
   }
 
   if (asksCount && /graveyard|cemetery|cemeteries|qabristan|qabaristan|قبرستان/.test(normalized)) {
-    return "The project records two named graveyards: Western Graveyard and Eastern Graveyard (also called Charhday Aala Qabristan). A graveyard in Lehnda Mohallah is also mentioned, but it is not confirmed whether it is a separate third graveyard or another name/location for the Western Graveyard. Therefore, the confirmed total is not yet established.";
+    if (asksUrduScript) return "بھگوال کے ریکارڈ میں دو نام والے قبرستان درج ہیں: مغربی قبرستان اور مشرقی قبرستان (چڑھدے آلہ قبرستان)۔ لہندے محلے کے قبرستان کا ذکر بھی موجود ہے، لیکن ابھی یہ تصدیق نہیں کہ وہ تیسرا الگ قبرستان ہے یا مغربی قبرستان ہی کا دوسرا نام/مقام۔ اس لیے حتمی کل تعداد ابھی واضح نہیں۔";
+    if (asksRomanUrdu) return "Bhagwal ke record mein 2 naam walay qabristan darj hain: Maghribi Qabristan aur Mashriqi Qabristan (Charhday Aala Qabristan). Lehnda Mohallah ke qabristan ka zikr bhi hai, lekin abhi tasdeeq nahi ke woh teesra alag qabristan hai ya Maghribi Qabristan ka doosra naam/jagah. Is liye final tadaad abhi clear nahi.";
+    return "The Bhagwal records list two named graveyards: Western Graveyard and Eastern Graveyard (also called Charhday Aala Qabristan). A graveyard in Lehnda Mohallah is also mentioned, but it is not confirmed whether it is a separate third graveyard or another name/location for the Western Graveyard. The final total is therefore not yet established.";
   }
 
   // Specific place knowledge takes priority over the general village map.
