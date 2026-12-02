@@ -84,56 +84,100 @@ function findLocalKnowledge(message) {
   return ranked.filter((entry) => entry.score >= cutoff).slice(0, 4).map(({ item }) => item);
 }
 
-function directLocalAnswer(message) {
+function directLocalAnswer(message, businesses = []) {
   const normalized = message.toLocaleLowerCase();
-  const asksMap = /\b(map|maps|location|loction|directions|where|nearby|surrounding area|pin)\b/.test(normalized) ||
+  const asksMap = /\\b(map|maps|location|loction|directions|where|nearby|surrounding area|pin)\\b/.test(normalized) ||
     /نقشہ|مقام|کہاں|قریبی|لوکیشن/.test(normalized);
-  const asksCount = /\b(how many|how much|count|number|total|kitne|kitni|tadaad|taadad)\b/.test(normalized) ||
+  const asksCount = /\\b(how many|how much|count|number|total|kitne|kitni|tadaad|taadad)\\b/.test(normalized) ||
     /کتنے|کتنی|تعداد/.test(normalized);
+  const asksUrduScript = /[\\u0600-\\u06FF]/.test(message);
+  const asksRomanUrdu = /\\b(kitne|kitni|hain|mein|konsi|konse|batao|bare|ke|aur)\\b/.test(normalized);
+  const inUrdu = asksUrduScript;
+  const inRoman = asksRomanUrdu;
 
-  // Give a clear, qualified count from the current project list, in the user's language.
-  const asksUrduScript = /[\u0600-\u06FF]/.test(message);
-  const asksRomanUrdu = /\b(kitne|kitni|hain|mein|masjid|masajid|qabristan|qabaristan)\b/.test(normalized);
   if (asksCount && /masjid|masajid|mosque|مسجد|مساجد/.test(normalized)) {
-    if (asksUrduScript) return "بھگوال کے پورٹل میں اس وقت 7 مساجد کے نام درج ہیں: مرکزی جامع مسجد گلزارِ مدینہ، مدنی مسجد (لہندے آلی مسجد)، جامع مسجد سیدنا حضرت بلال، مسجد عباس، مکی مسجد، مسجد نمرہ، اور مسجد محمدیہ غوثیہ۔ یہ پورٹل میں موجود فہرست ہے، گاؤں کی تمام مساجد کی حتمی تصدیق شدہ تعداد نہیں۔";
-    if (asksRomanUrdu) return "Bhagwal ke portal par filhal 7 masjidon ke naam darj hain: Markazi Jamia Masjid Gulzar-e-Madina, Madni Masjid (Lehnday Aali Masjid), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra aur Masjid Mohammadia Ghousia. Yeh portal ki mojooda fehrist hai, gaon ki tamam masjidon ki final tasdeeq shuda tadaad nahi.";
+    if (inUrdu) return "بھگوال کے پورٹل میں اس وقت 7 مساجد کے نام درج ہیں: مرکزی جامع مسجد گلزارِ مدینہ، مدنی مسجد (لہندے آلی مسجد)، جامع مسجد سیدنا حضرت بلال، مسجد عباس، مکی مسجد، مسجد نمرہ، اور مسجد محمدیہ غوثیہ۔ یہ پورٹل میں موجود فہرست ہے، گاؤں کی تمام مساجد کی حتمی تصدیق شدہ تعداد نہیں۔";
+    if (inRoman) return "Bhagwal ke portal par filhal 7 masjidon ke naam darj hain: Markazi Jamia Masjid Gulzar-e-Madina, Madni Masjid (Lehnday Aali Masjid), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra aur Masjid Mohammadia Ghousia. Yeh portal ki mojooda fehrist hai, gaon ki tamam masjidon ki final tasdeeq shuda tadaad nahi.";
     return "The Bhagwal portal currently lists seven named mosques: Markazi Jamia Masjid Gulzar-e-Madina, Madni Mosque (Lehnday Aali Masjid), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra, and Masjid Mohammadia Ghousia. This is the portal's current list, not a confirmed complete count of every mosque in the village.";
   }
 
   if (asksCount && /graveyard|cemetery|cemeteries|qabristan|qabaristan|قبرستان/.test(normalized)) {
-    if (asksUrduScript) return "بھگوال کے ریکارڈ میں دو نام والے قبرستان درج ہیں: مغربی قبرستان اور مشرقی قبرستان (چڑھدے آلہ قبرستان)۔ لہندے محلے کے قبرستان کا ذکر بھی موجود ہے، لیکن ابھی یہ تصدیق نہیں کہ وہ تیسرا الگ قبرستان ہے یا مغربی قبرستان ہی کا دوسرا نام/مقام۔ اس لیے حتمی کل تعداد ابھی واضح نہیں۔";
-    if (asksRomanUrdu) return "Bhagwal ke record mein 2 naam walay qabristan darj hain: Maghribi Qabristan aur Mashriqi Qabristan (Charhday Aala Qabristan). Lehnda Mohallah ke qabristan ka zikr bhi hai, lekin abhi tasdeeq nahi ke woh teesra alag qabristan hai ya Maghribi Qabristan ka doosra naam/jagah. Is liye final tadaad abhi clear nahi.";
+    if (inUrdu) return "بھگوال کے ریکارڈ میں دو نام والے قبرستان درج ہیں: مغربی قبرستان اور مشرقی قبرستان (چڑھدے آلہ قبرستان)۔ لہندے محلے کے قبرستان کا ذکر بھی موجود ہے، لیکن ابھی یہ تصدیق نہیں کہ وہ تیسرا الگ قبرستان ہے یا مغربی قبرستان ہی کا دوسرا نام/مقام۔ اس لیے حتمی کل تعداد ابھی واضح نہیں۔";
+    if (inRoman) return "Bhagwal ke record mein 2 naam walay qabristan darj hain: Maghribi Qabristan aur Mashriqi Qabristan (Charhday Aala Qabristan). Lehnda Mohallah ke qabristan ka zikr bhi hai, lekin abhi tasdeeq nahi ke woh teesra alag qabristan hai ya Maghribi Qabristan ka doosra naam/jagah. Is liye final tadaad abhi clear nahi.";
     return "The Bhagwal records list two named graveyards: Western Graveyard and Eastern Graveyard (also called Charhday Aala Qabristan). A graveyard in Lehnda Mohallah is also mentioned, but it is not confirmed whether it is a separate third graveyard or another name/location for the Western Graveyard. The final total is therefore not yet established.";
   }
 
-  // Specific place knowledge takes priority over the general village map.
+  // School counts come from the project's documented school list.
+  if (/\\b(school|schools|govt|government|private|academy|education)\\b|اسکول|سکول|تعلیمی ادار/.test(normalized)) {
+    const schools = ALL_LOCAL_KNOWLEDGE.find((item) => /schools in Bhagwal/i.test(item.title));
+    if (schools) {
+      const details = "Bhagwal ke project record mein 6 schools/educational institutions darj hain: 4 government — Government Boys High School, Government Girls High School, Government Boys Primary School aur Government Girls Primary School — aur 2 private — Almas Academy aur Ali Public School (APS). Yeh project ki documented list hai; mukammal official census nahi.";
+      if (inUrdu) return "بھگوال کے پروجیکٹ ریکارڈ میں 6 تعلیمی ادارے درج ہیں: 4 سرکاری — گورنمنٹ بوائز ہائی اسکول، گورنمنٹ گرلز ہائی اسکول، گورنمنٹ بوائز پرائمری اسکول اور گورنمنٹ گرلز پرائمری اسکول — اور 2 نجی — الماس اکیڈمی اور علی پبلک اسکول۔ یہ پورٹل کی فہرست ہے، مکمل سرکاری مردم شماری نہیں۔";
+      if (inRoman) return details;
+      return "The Bhagwal project lists six educational institutions: four government schools (Boys High, Girls High, Boys Primary and Girls Primary) and two private institutions (Almas Academy and Ali Public School). This is the project's documented list, not an official complete census.";
+    }
+  }
+
+  // Only list live active directory entries; never infer how many shops exist in the whole village.
+  if (/\\b(shop|shops|store|stores|business|businesses|dukaan|dukan|dukaanein|dukaanen)\\b|دکان|دوکان|کاروبار/.test(normalized)) {
+    if (!businesses.length) {
+      if (inUrdu) return "Bhagwal ki business directory mein filhal koi active shop listing available nahi. Is ka matlab yeh nahi ke gaon mein shops nahi hain; abhi portal par listings maujood nahi.";
+      if (inRoman) return "Bhagwal ki business directory mein filhal koi active shop listing available nahi. Is ka matlab yeh nahi ke gaon mein shops nahi hain; abhi portal par listings maujood nahi.";
+      return "There are currently no active shop listings in the Bhagwal directory. This does not mean the village has no shops; it only means none are currently listed in the portal.";
+    }
+    const names = businesses.map((item) => item.name_eng || item.name_urdu).filter(Boolean);
+    const list = names.join(", ");
+    if (inUrdu) return `بھگوال کی ڈائریکٹری میں اس وقت ${names.length} فعال کاروباری لسٹنگز ہیں: ${list}۔ یہ پورٹل پر درج کاروبار ہیں، گاؤں کی تمام دکانوں کی مکمل تعداد نہیں۔`;
+    if (inRoman) return `Bhagwal ki directory mein filhal ${names.length} active business listings hain: ${list}. Yeh portal par darj businesses hain, gaon ki tamam shops ki total tadaad nahi.`;
+    return `The Bhagwal directory currently has ${names.length} active business listings: ${list}. These are businesses listed on the portal, not a complete count of every shop in the village.`;
+  }
+
+  // Prefer a relevant topic record; never let generic "Bhagwal" context beat a specific question.
+  const topicWords = normalized.match(/[\\p{L}\\p{N}]+/gu) || [];
+  const topicQuery = topicWords.filter((word) => !STOP_WORDS.has(word) && !["mein","ke","ki","ka","kya","bare","batao","hain","hai","aur","sath","aik","ek","konsi","konse","konsa","konsay"].includes(word));
   const matches = findLocalKnowledge(message);
-  if (matches.length) {
+  if (matches.length && topicQuery.length) {
     const answer = matches.map((item) => {
-      const hasMap = /https:\/\/maps\.app\.goo\.gl\//.test(item.details);
-      return `${item.title}: ${item.details}${asksMap && !hasMap ? "\nIndividual map link is not available in the portal records yet." : ""}`;
-    }).join("\n\n");
+      const hasMap = /https:\\/\\/maps\\.app\\.goo\\.gl\\//.test(item.details);
+      return `${item.title}: ${item.details}${asksMap && !hasMap ? "\\nIndividual map link is not available in the portal records yet." : ""}`;
+    }).join("\\n\\n");
     return answer;
   }
 
+  if (/\\b(m-?12|motorway|motorway)\\b/.test(normalized)) {
+    const roads = ALL_LOCAL_KNOWLEDGE.find((item) => /Roads serving Bhagwal/i.test(item.title));
+    return roads?.details || "The Bhagwal project mentions M-12 (Kharian–Sambrial) as a nearby motorway project. Its current completion and traffic status have not been verified in the portal.";
+  }
+
+  if (/\\b(flyover|overpass)\\b|فلائی اوور/.test(normalized)) {
+    return inUrdu
+      ? "Bhagwal ke qareeb flyover ka zikr aap ne kiya hai, lekin portal ke mojooda record mein is ki tasdeeq shuda location ya tafseel darj nahi. Agar aap us ka ilaqa ya map pin bhej dein to hum sahi maloomat shamil kar sakte hain."
+      : "Bhagwal ke qareeb flyover ka zikr mila hai, lekin portal ke record mein abhi is ki tasdeeq shuda location ya tafseel nahi. Agar aap us ka ilaqa ya map pin bhej dein to sahi maloomat shamil ki ja sakti hai.";
+  }
+
+  if (/\\b(baba muhammad hussain morh|muhammad hussain morh|chappar)\\b/.test(normalized)) {
+    return inUrdu
+      ? "Is jagah ke bare mein Bhagwal portal ke mojooda record mein tasdeeq shuda tafseel maujood nahi. Agar aap iska local naam, qareebi nishani ya map link share kar dein to maloomat durust tareeqe se shamil ki ja sakti hai."
+      : "Bhagwal portal ke mojooda record mein is jagah ki tasdeeq shuda tafseel maujood nahi. Agar aap iska qareebi ilaqa ya map link share kar dein to main sahi maloomat dene mein madad kar sakta hoon.";
+  }
+
   if (asksMap) {
-    if (/office|union council|uc\b|یونین کونسل/.test(normalized)) {
+    if (/office|union council|uc\\b|یونین کونسل/.test(normalized)) {
       return `Union Council Bhagwal office map: ${BHAGWAL_MAP_URLS.unionCouncilOffice}`;
     }
     if (/nearby|surrounding|regional|area|قریبی|آس پاس/.test(normalized)) {
       const nearby = ALL_LOCAL_KNOWLEDGE.find((item) => item.category === "Nearby villages");
-      return [nearby?.details, `Bhagwal village map: ${BHAGWAL_MAP_URLS.village}`].filter(Boolean).join("\n\n");
+      return [nearby?.details, `Bhagwal village map: ${BHAGWAL_MAP_URLS.village}`].filter(Boolean).join("\\n\\n");
     }
     return `Bhagwal village, Kharian Tehsil, Gujrat District, Punjab, Pakistan: ${BHAGWAL_MAP_URLS.village}`;
   }
 
   return null;
 }
-
 async function loadBhagwalReferenceData() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) return "";
+  if (!url || !key) return { promptText: "", businesses: [] };
   try {
     const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
     const [noticesResult, businessesResult] = await Promise.all([
@@ -153,9 +197,9 @@ async function loadBhagwalReferenceData() {
         `- ${item.name_eng || ""}${item.name_urdu ? ` (${item.name_urdu})` : ""}; category: ${item.category}; location: ${item.location || "not listed"}; phone: ${item.phone || "not listed"}; tags: ${(item.tags || []).join(", ")}`
       ).join("\n"));
     }
-    return sections.join("\n\n").slice(0, 7000);
+    return { promptText: sections.join("\n\n").slice(0, 7000), businesses: !businessesResult.error && Array.isArray(businessesResult.data) ? businessesResult.data : [] };
   } catch {
-    return "";
+    return { promptText: "", businesses: [] };
   }
 }
 
@@ -181,7 +225,8 @@ export default async function handler(req, res) {
     if (!message) return sendJson(res, 400, { error: "Please enter a message." });
     if (message.length > MAX_MESSAGE_LENGTH) return sendJson(res, 413, { error: `Please keep your message under ${MAX_MESSAGE_LENGTH} characters.` });
 
-    const groundedAnswer = directLocalAnswer(message);
+    const liveData = await loadBhagwalReferenceData();
+    const groundedAnswer = directLocalAnswer(message, liveData.businesses);
     const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
     const apiToken = process.env.CLOUDFLARE_API_TOKEN;
     if (groundedAnswer && (!accountId || !apiToken)) {
@@ -201,14 +246,13 @@ export default async function handler(req, res) {
     const localKnowledge = ALL_LOCAL_KNOWLEDGE.map((item) =>
       `Category: ${item.category}\nName: ${item.title}\nAlso known as: ${(item.names || []).join(", ")}\nDetails: ${item.details}`
     ).join("\n\n");
-    const liveReferenceData = await loadBhagwalReferenceData();
-    const systemPrompt = `${BASE_SYSTEM_PROMPT}\n\nBhagwal local knowledge reference:\n${localKnowledge}${liveReferenceData ? `\n\nLive approved notices and business listings (may be incomplete):\n${liveReferenceData}` : ""}`;
+    const systemPrompt = `${BASE_SYSTEM_PROMPT}\n\nBhagwal local knowledge reference:\n${localKnowledge}${liveData.promptText ? `\n\nLive approved notices and business listings (may be incomplete):\n${liveData.promptText}` : ""}`;
     const model = process.env.CLOUDFLARE_AI_MODEL || DEFAULT_MODEL;
     const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/v1/chat/completions`;
     const aiResponse = await fetch(endpoint, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiToken}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model, messages: [{ role: "system", content: systemPrompt }, ...safeHistory, { role: "user", content: message }], max_tokens: 512, temperature: 0.2 }),
+      body: JSON.stringify({ model, messages: [{ role: "system", content: systemPrompt }, ...safeHistory, { role: "user", content: message }], max_tokens: 700, temperature: 0.2 }),
     });
     const result = await aiResponse.json().catch(() => ({}));
     if (!aiResponse.ok) {
