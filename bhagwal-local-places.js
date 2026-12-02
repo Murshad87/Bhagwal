@@ -33,7 +33,7 @@ export const BHAGWAL_LOCAL_PLACES = [
     category: "Mosques and religious places",
     title: "Mosques of Bhagwal",
     names: ["Bhagwal mosques", "مساجد بھگوال", "mosque in Bhagwal"],
-    details: "The project lists Markazi Jamia Masjid Gulzar-e-Madina (مرکزی جامع مسجد گلزارِ مدینہ), Madni Mosque / Lehnday Aali Masjid (مدنی مسجد / لہندے آلی مسجد), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra, and Masjid Mohammadia Ghousia in Mohallah Dakhan. A local map link for Madni Mosque is https://maps.app.goo.gl/TnYwghSP2vbcdN9i8. No prayer times or phone numbers are verified here.",
+    details: "The project lists Markazi Jamia Masjid Gulzar-e-Madina (مرکزی جامع مسجد گلزارِ مدینہ), Madni Mosque / Lehnday Aali Masjid (مدنی مسجد / لہندے آلی مسجد), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra, and Masjid Mohammadia Ghousia in Mohallah Dakhan. Jamia Masjid Gulzar-e-Madina map: https://maps.app.goo.gl/CA5WWvijKQndZLfE9. Madni Mosque map: https://maps.app.goo.gl/TnYwghSP2vbcdN9i8. No prayer times or phone numbers are verified here.",
   },
   {
     category: "Schools and education",
@@ -50,8 +50,8 @@ export const BHAGWAL_LOCAL_PLACES = [
   {
     category: "Cemeteries and community facilities",
     title: "Bhagwal cemeteries and Janaza Gah facilities",
-    names: ["Bhagwal graveyard", "Bhagwal janaza gah", "قبرستان بھگوال", "جنازہ گاہ بھگوال"],
-    details: "The project reference mentions Western Graveyard Bhagwal, a separate graveyard in Lehnda Mohallah, Eastern Graveyard Bhagwal, Western Janaza Gah, and Eastern Janaza Gah. Their exact positions and whether some names refer to the same site are not verified; do not conflate them.",
+    names: ["Bhagwal graveyard", "Bhagwal janaza gah", "graveyards in Bhagwal", "cemeteries in Bhagwal", "qabristan Bhagwal", "qabaristan Bhagwal", "janaza gah Bhagwal", "قبرستان بھگوال", "جنازہ گاہ بھگوال", "کتنے قبرستان", "قبرستانوں کے نام"],
+    details: "The project reference records two named graveyards: Western Graveyard Bhagwal (مغربی قبرستان بھگوال) and Eastern Graveyard Bhagwal (مشرقی قبرستان بھگوال، چڑھدے آلہ قبرستان). It also separately mentions a graveyard in Lehnda Mohallah (لہندہ محلہ قبرستان), but whether this is a distinct third site or another name/location for the Western Graveyard has not been confirmed. The project records two Janaza Gahs: Western Janaza Gah Bhagwal (مغربی جنازہ گاہ) and Eastern Janaza Gah Bhagwal (مشرقی جنازہ گاہ). Do not claim a definitive total of graveyards until the Lehnda Mohallah relationship is confirmed. No individual map URLs for these cemetery/funeral places are currently recorded in this file; do not use the general village map as their exact pin.",
   },
   {
     category: "Roads and transport",
