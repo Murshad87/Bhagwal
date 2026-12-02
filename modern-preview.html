@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7f2" />
+  <title>Bhagwal — Modern Style Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17362d;
+      --muted: #64736c;
+      --green: #1d5b45;
+      --green-deep: #123e31;
+      --lime: #d7ed9b;
+      --paper: #f6f7f2;
+      --white: #fff;
+      --line: #e4e9df;
+      --shadow: 0 18px 50px rgba(27, 55, 42, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 'DM Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .preview-note { padding: 9px 16px; background: #e9f1d8; color: #355231; text-align: center; font-size: .82rem; font-weight: 600; }
+    .site-header { position: relative; z-index: 2; background: rgba(246,247,242,.94); border-bottom: 1px solid rgba(23,54,45,.08); }
+    .nav-wrap { width: min(1160px, calc(100% - 40px)); min-height: 78px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -.03em; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--green); color: #fff; font-size: 1.15rem; }
+    .brand small { display: block; color: var(--muted); font-size: .7rem; font-weight: 500; letter-spacing: .04em; }
+    nav { display: flex; align-items: center; gap: 25px; color: #52635a; font-size: .9rem; font-weight: 600; }
+    nav a:hover { color: var(--green); }
+    .nav-cta,.button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 12px 19px; background: var(--green); color: #fff; font-weight: 700; transition: transform .2s, background .2s; }
+    .nav-cta:hover,.button:hover { background: var(--green-deep); transform: translateY(-2px); }
+    main { overflow: hidden; }
+    .hero { position: relative; min-height: 560px; display: flex; align-items: end; isolation: isolate; background: var(--green-deep); }
+    .hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(10,36,26,.76) 0%, rgba(10,36,26,.45) 50%, rgba(10,36,26,.08) 100%), linear-gradient(0deg, rgba(10,36,26,.32), transparent 55%), url('images/bhagwal-aerial-view.avif') center 48% / cover; }
+    .hero-content { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 88px 0 78px; color: #fff; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 18px; color: var(--lime); font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 26px; height: 1px; background: currentColor; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 18px; font: 700 clamp(3rem, 8vw, 6.5rem)/.98 'Playfair Display', serif; letter-spacing: -.055em; }
+    h1 span { color: var(--lime); }
+    .hero-copy { max-width: 570px; margin-bottom: 30px; color: rgba(255,255,255,.86); font-size: clamp(1rem, 2vw, 1.15rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+    .button-light { border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.1); backdrop-filter: blur(8px); }
+    .button-light:hover { background: rgba(255,255,255,.2); }
+    .hero-location { margin: 34px 0 0; color: rgba(255,255,255,.78); font-size: .86rem; }
+    .hero-location span { margin-right: 7px; color: var(--lime); }
+    .quick-links { position: relative; width: min(1040px, calc(100% - 40px)); margin: -38px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid rgba(23,54,45,.07); border-radius: 20px; box-shadow: var(--shadow); }
+    .quick-link { min-height: 102px; display: flex; align-items: center; gap: 13px; padding: 20px 24px; border-right: 1px solid var(--line); transition: background .2s; }
+    .quick-link:first-child { border-radius: 20px 0 0 20px; }
+    .quick-link:last-child { border: 0; border-radius: 0 20px 20px 0; }
+    .quick-link:hover { background: #f7f9f4; }
+    .quick-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: #eef4e6; font-size: 1.2rem; }
+    .quick-link strong { display: block; font-size: .91rem; }
+    .quick-link small { display: block; color: var(--muted); font-size: .75rem; }
+    .section { width: min(1100px, calc(100% - 40px)); margin: auto; padding: 100px 0 0; }
+    .section-heading { max-width: 650px; margin-bottom: 34px; }
+    .section-kicker { margin-bottom: 10px; color: #6b8b53; font-size: .74rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin-bottom: 12px; font: 700 clamp(2rem, 4vw, 3.2rem)/1.12 'Playfair Display', serif; letter-spacing: -.035em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .welcome-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; }
+    .welcome-photo { min-height: 360px; position: relative; overflow: hidden; border-radius: var(--radius); background: #dbe5d0; box-shadow: var(--shadow); }
+    .welcome-photo img { width: 100%; height: 100%; min-height: 360px; position: absolute; inset: 0; object-fit: cover; }
+    .photo-label { position: absolute; left: 18px; bottom: 18px; padding: 9px 13px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(19,43,33,.65); color: #fff; font-size: .77rem; backdrop-filter: blur(8px); }
+    .welcome-text p { color: var(--muted); }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-weight: 700; }
+    .updates { margin-top: 100px; padding: 62px 0; background: #edf2e8; }
+    .updates-inner { width: min(1100px, calc(100% - 40px)); margin: auto; display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 50px; }
+    .notice-card { padding: 23px 25px; border: 1px solid #e6eadf; border-radius: 17px; background: #fff; box-shadow: 0 8px 26px rgba(27,55,42,.05); }
+    .notice-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; color: #71836f; font-size: .76rem; }
+    .notice-type { padding: 4px 10px; border-radius: 999px; background: #edf4e5; color: var(--green); font-weight: 700; }
+    .notice-card h3 { margin-bottom: 6px; font-size: 1.08rem; }
+    .notice-card p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+    .landmark-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .landmark-card { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: #fff; transition: transform .2s, box-shadow .2s; }
+    .landmark-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .landmark-image { height: 190px; overflow: hidden; background: #e1e9dc; }
+    .landmark-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .landmark-card:hover .landmark-image img { transform: scale(1.04); }
+    .landmark-body { padding: 18px; }
+    .landmark-body small { color: #799064; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .landmark-body h3 { margin: 5px 0 0; font-size: 1.02rem; }
+    .map-band { width: min(1100px, calc(100% - 40px)); margin: 90px auto 0; padding: 36px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-radius: var(--radius); background: var(--green-deep); color: #fff; }
+    .map-band h2 { margin-bottom: 5px; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    .map-band p { margin: 0; color: rgba(255,255,255,.73); }
+    footer { margin-top: 90px; padding: 35px 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .86rem; }
+    footer strong { color: var(--ink); }
+    @media (max-width: 780px) {
+      nav { gap: 13px; font-size: .82rem; }
+      nav a:nth-child(n+4) { display: none; }
+      .nav-wrap { min-height: 68px; }
+      .hero { min-height: 510px; }
+      .hero::before { background-position: 58% center; }
+      .quick-links { grid-template-columns: repeat(2, 1fr); }
+      .quick-link:nth-child(2) { border-right: 0; }
+      .quick-link:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .quick-link:first-child { border-radius: 20px 0 0 0; }
+      .quick-link:nth-child(2) { border-radius: 0 20px 0 0; }
+      .quick-link:nth-child(3) { border-radius: 0 0 0 20px; }
+      .quick-link:last-child { border-radius: 0 0 20px 0; }
+      .welcome-grid,.updates-inner { grid-template-columns: 1fr; gap: 28px; }
+      .welcome-photo { order: 2; }
+      .landmark-grid { grid-template-columns: repeat(2, 1fr); }
+      .section { padding-top: 75px; }
+    }
+    @media (max-width: 520px) {
+      .nav-wrap,.hero-content,.section,.updates-inner,.map-band { width: min(100% - 30px, 1100px); }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand { font-size: .92rem; }
+      .nav-cta { padding: 10px 13px; font-size: .8rem; }
+      nav { display: none; }
+      .hero { min-height: 500px; }
+      .hero-content { padding: 75px 0 75px; }
+      .hero::before { background-image: linear-gradient(90deg, rgba(10,36,26,.76), rgba(10,36,26,.27)), linear-gradient(0deg, rgba(10,36,26,.38), transparent 60%), url('images/bhagwal-aerial-view.avif'); background-position: 56% center; }
+      .hero-actions .button { width: 100%; }
+      .quick-links { width: calc(100% - 30px); }
+      .quick-link { min-height: 88px; padding: 14px 12px; gap: 9px; }
+      .quick-icon { flex-basis: 36px; width: 36px; height: 36px; font-size: 1rem; }
+      .quick-link strong { font-size: .8rem; }
+      .quick-link small { font-size: .68rem; }
+      .section { padding-top: 62px; }
+      .welcome-photo,.welcome-photo img { min-height: 270px; }
+      .updates { margin-top: 65px; padding: 48px 0; }
+      .landmark-grid { grid-template-columns: 1fr; }
+      .landmark-image { height: 210px; }
+      .map-band { margin-top: 65px; padding: 27px 22px; align-items: flex-start; flex-direction: column; }
+      footer { margin-top: 65px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="preview-note">DESIGN PREVIEW · This is a visual mockup only — the live homepage has not been changed.</div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Bhagwal home">
+        <span class="brand-mark">ب</span>
+        <span>Bhagwal<small>OUR VILLAGE · OUR HERITAGE</small></span>
+      </a>
+      <nav aria-label="Preview navigation">
+        <a href="#about">Discover</a><a href="#updates">Community</a><a href="#heritage">Heritage</a><a href="#map">Explore</a>
+      </nav>
+      <a class="nav-cta" href="index.html">← Back to site</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Kharian · Gujrat · Punjab</p>
+        <h1 id="hero-title">A village with<br /><span>a story to tell.</span></h1>
+        <p class="hero-copy">Discover Bhagwal — its people, places and heritage, nestled in the heart of Punjab, Pakistan.</p>
+        <div class="hero-actions"><a class="button" href="#about">Discover Bhagwal <span aria-hidden="true">↗</span></a><a class="button button-light" href="#map">Find us on the map <span aria-hidden="true">→</span></a></div>
+        <p class="hero-location"><span aria-hidden="true">●</span> Kharian Tehsil, Gujrat District, Punjab, Pakistan</p>
+      </div>
+    </section>
+    <div class="quick-links" aria-label="Explore Bhagwal">
+      <a class="quick-link" href="gallery.html"><span class="quick-icon">📷</span><span><strong>Village gallery</strong><small>See Bhagwal through local eyes</small></span></a>
+      <a class="quick-link" href="directory.html"><span class="quick-icon">⌂</span><span><strong>Local directory</strong><small>People, shops and services</small></span></a>
+      <a class="quick-link" href="#heritage"><span class="quick-icon">✧</span><span><strong>Our heritage</strong><small>Places that make us who we are</small></span></a>
+      <a class="quick-link" href="#updates"><span class="quick-icon">♡</span><span><strong>Community news</strong><small>What’s happening in the village</small></span></a>
+    </div>
+    <section class="section" id="about">
+      <div class="welcome-grid">
+        <div class="welcome-text">
+          <p class="section-kicker">A warm welcome</p>
+          <h2>Rooted in community.<br />Connected to the world.</h2>
+          <p>Bhagwal is a village and Union Council in Kharian Tehsil, Gujrat District. A place shaped by close community ties, local traditions, schools, mosques and the everyday stories of its people.</p>
+          <p>This digital home brings together the village’s landmarks, local information and memories — for residents, visitors and Bhagwalis everywhere.</p>
+          <a class="text-link" href="index.html#about">Learn more about Bhagwal <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="welcome-photo"><img src="images/bhagwal-aerial-view.avif" alt="Aerial view of Bhagwal village" loading="lazy" /><span class="photo-label">Bhagwal, Punjab · Pakistan</span></div>
+      </div>
+    </section>
+    <section class="updates" id="updates">
+      <div class="updates-inner">
+        <div class="section-heading">
+          <p class="section-kicker">The village noticeboard</p>
+          <h2>Life in Bhagwal,<br />as it happens.</h2>
+          <p>Community updates and important notices, all in one place.</p>
+        </div>
+        <article class="notice-card">
+          <div class="notice-top"><span class="notice-type">Community</span><time datetime="2026-11-27">27 November 2026</time></div>
+          <h3>Welcome to the official digital home of Bhagwal</h3>
+          <p>Explore village information, local landmarks, the photo gallery and community resources — all gathered for Bhagwal and its people.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="heritage">
+      <div class="section-heading">
+        <p class="section-kicker">Places &amp; memories</p>
+        <h2>Made of many stories.</h2>
+        <p>A glimpse of the places, landmarks and landscapes that are part of Bhagwal’s story.</p>
+      </div>
+      <div class="landmark-grid">
+        <a class="landmark-card" href="gallery.html"><div class="landmark-image"><img src="Jamia_Masjid_Gulzar-e_Madina_Bhagwal.jpg" alt="Jamia Masjid Gulzar-e-Madina in Bhagwal" loading="lazy" /></div><div class="landmark-body"><small>Faith &amp; community</small><h3>Jamia Masjid Gulzar-e-Madina</h3></div></a>
+        <a class="landmark-card" href="gallery.html"><div class="landmark-image"><img src="Bhagwal%20sign%20board%20.png" alt="Bhagwal village signboard" loading="lazy" /></div><div class="landmark-body"><small>Our village</small><h3>The Bhagwal signboard</h3></div></a>
+        <a class="landmark-card" href="gallery.html"><div class="landmark-image"><img src="Bhagwal_wheat_field.jpg" alt="Wheat fields near Bhagwal" loading="lazy" /></div><div class="landmark-body"><small>Land &amp; landscape</small><h3>Fields of Punjab</h3></div></a>
+      </div>
+    </section>
+    <section class="map-band" id="map">
+      <div><p class="section-kicker">Find your way</p><h2>Bhagwal is right here.</h2><p>Explore our village in Kharian Tehsil, Gujrat District.</p></div>
+      <a class="button" href="https://maps.google.com/?q=Bhagwal,+Gujrat,+Punjab,+Pakistan" target="_blank" rel="noopener noreferrer">Open village map <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer><strong>Bhagwal / بھگوال</strong> · A village in Kharian Tehsil, Gujrat District, Punjab, Pakistan</footer>
+</body>
+</html>
