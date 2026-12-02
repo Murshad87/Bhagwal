@@ -71,7 +71,12 @@ function findLocalKnowledge(message) {
     const itemTokens = new Set(tokenize(searchable));
     let score = 0;
     for (const token of queryTokens) if (itemTokens.has(token)) score += 1;
-    const exactName = names.some((name) => normalizedMessage.includes(String(name).toLocaleLowerCase()));
+    const exactName = names.some((name) => {
+      const normalizedName = String(name).toLocaleLowerCase().trim();
+      // Generic village words must not make every local record look like an exact match.
+      if (!normalizedName || ["bhagwal", "village", "bhagwal village", "بھگوال"].includes(normalizedName)) return false;
+      return normalizedMessage.includes(normalizedName);
+    });
     return { item, score: score + (exactName ? 5 : 0), exactName };
   }).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score);
 
@@ -85,7 +90,7 @@ function findLocalKnowledge(message) {
 }
 
 function directLocalAnswer(message, businesses = [], history = []) {
-  const followUp = /\\b(it|that|this|there|uske|iske|is ke|us ke|is bare|us bare|iske bare|uske bare)\\b/i.test(message);
+  const followUp = /\b(it|that|this|there|uske|iske|is ke|us ke|is bare|us bare|iske bare|uske bare)\b/i.test(message);
   const previousUserMessage = [...history].reverse().find((item) => item && item.role === "user" && typeof item.content === "string")?.content || "";
   const lookupMessage = followUp && previousUserMessage ? `${previousUserMessage} ${message}` : message;
   const normalized = lookupMessage.toLocaleLowerCase();
