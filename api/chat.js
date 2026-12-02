@@ -76,6 +76,9 @@ function findLocalKnowledge(message) {
   }).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score);
 
   if (!ranked.length || ranked[0].score < 2) return [];
+  // Exact place-name/alias matches take priority over broad category matches.
+  const exactMatches = ranked.filter((entry) => entry.exactName);
+  if (exactMatches.length) return exactMatches.slice(0, 2).map(({ item }) => item);
   // Avoid returning unrelated nearby pages just because they share generic words.
   const cutoff = Math.max(2, ranked[0].score - 1);
   return ranked.filter((entry) => entry.score >= cutoff).slice(0, 4).map(({ item }) => item);
@@ -85,6 +88,17 @@ function directLocalAnswer(message) {
   const normalized = message.toLocaleLowerCase();
   const asksMap = /\b(map|maps|location|loction|directions|where|nearby|surrounding area|pin)\b/.test(normalized) ||
     /نقشہ|مقام|کہاں|قریبی|لوکیشن/.test(normalized);
+  const asksCount = /\b(how many|how much|count|number|total|kitne|kitni|tadaad|taadad)\b/.test(normalized) ||
+    /کتنے|کتنی|تعداد/.test(normalized);
+
+  // Give a clear, qualified count from the current project list, not an invented village-wide total.
+  if (asksCount && /masjid|masajid|mosque|مسجد|مساجد/.test(normalized)) {
+    return "The Bhagwal project currently lists seven named mosques: Markazi Jamia Masjid Gulzar-e-Madina, Madni Mosque (Lehnday Aali Masjid), Jamia Masjid Syedna Hazrat Bilal, Masjid Abbas, Makki Masjid, Masjid Nimra, and Masjid Mohammadia Ghousia. This is the documented list, not a confirmed complete count of every mosque in the village.";
+  }
+
+  if (asksCount && /graveyard|cemetery|cemeteries|qabristan|qabaristan|قبرستان/.test(normalized)) {
+    return "The project records two named graveyards: Western Graveyard and Eastern Graveyard (also called Charhday Aala Qabristan). A graveyard in Lehnda Mohallah is also mentioned, but it is not confirmed whether it is a separate third graveyard or another name/location for the Western Graveyard. Therefore, the confirmed total is not yet established.";
+  }
 
   // Specific place knowledge takes priority over the general village map.
   const matches = findLocalKnowledge(message);
