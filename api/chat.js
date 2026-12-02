@@ -86,12 +86,12 @@ function findLocalKnowledge(message) {
 
 function directLocalAnswer(message, businesses = []) {
   const normalized = message.toLocaleLowerCase();
-  const asksMap = /\\b(map|maps|location|loction|directions|where|nearby|surrounding area|pin)\\b/.test(normalized) ||
+  const asksMap = /\b(map|maps|location|loction|directions|where|nearby|surrounding area|pin)\b/.test(normalized) ||
     /نقشہ|مقام|کہاں|قریبی|لوکیشن/.test(normalized);
-  const asksCount = /\\b(how many|how much|count|number|total|kitne|kitni|tadaad|taadad)\\b/.test(normalized) ||
+  const asksCount = /\b(how many|how much|count|number|total|kitne|kitni|tadaad|taadad)\b/.test(normalized) ||
     /کتنے|کتنی|تعداد/.test(normalized);
-  const asksUrduScript = /[\\u0600-\\u06FF]/.test(message);
-  const asksRomanUrdu = /\\b(kitne|kitni|hain|mein|konsi|konse|batao|bare|ke|aur)\\b/.test(normalized);
+  const asksUrduScript = /[\u0600-\u06FF]/.test(message);
+  const asksRomanUrdu = /\b(kitne|kitni|hain|mein|konsi|konse|batao|bare|ke|aur)\b/.test(normalized);
   const inUrdu = asksUrduScript;
   const inRoman = asksRomanUrdu;
 
@@ -108,7 +108,7 @@ function directLocalAnswer(message, businesses = []) {
   }
 
   // School counts come from the project's documented school list.
-  if (/\\b(school|schools|govt|government|private|academy|education)\\b|اسکول|سکول|تعلیمی ادار/.test(normalized)) {
+  if (/\b(school|schools|govt|government|private|academy|education)\b|اسکول|سکول|تعلیمی ادار/.test(normalized)) {
     const schools = ALL_LOCAL_KNOWLEDGE.find((item) => /schools in Bhagwal/i.test(item.title));
     if (schools) {
       const details = "Bhagwal ke project record mein 6 schools/educational institutions darj hain: 4 government — Government Boys High School, Government Girls High School, Government Boys Primary School aur Government Girls Primary School — aur 2 private — Almas Academy aur Ali Public School (APS). Yeh project ki documented list hai; mukammal official census nahi.";
@@ -119,7 +119,7 @@ function directLocalAnswer(message, businesses = []) {
   }
 
   // Only list live active directory entries; never infer how many shops exist in the whole village.
-  if (/\\b(shop|shops|store|stores|business|businesses|dukaan|dukan|dukaanein|dukaanen)\\b|دکان|دوکان|کاروبار/.test(normalized)) {
+  if (/\b(shop|shops|store|stores|business|businesses|dukaan|dukan|dukaanein|dukaanen)\b|دکان|دوکان|کاروبار/.test(normalized)) {
     if (!businesses.length) {
       if (inUrdu) return "Bhagwal ki business directory mein filhal koi active shop listing available nahi. Is ka matlab yeh nahi ke gaon mein shops nahi hain; abhi portal par listings maujood nahi.";
       if (inRoman) return "Bhagwal ki business directory mein filhal koi active shop listing available nahi. Is ka matlab yeh nahi ke gaon mein shops nahi hain; abhi portal par listings maujood nahi.";
@@ -132,42 +132,44 @@ function directLocalAnswer(message, businesses = []) {
     return `The Bhagwal directory currently has ${names.length} active business listings: ${list}. These are businesses listed on the portal, not a complete count of every shop in the village.`;
   }
 
-  // Prefer a relevant topic record; never let generic "Bhagwal" context beat a specific question.
-  const topicWords = normalized.match(/[\\p{L}\\p{N}]+/gu) || [];
-  const topicQuery = topicWords.filter((word) => !STOP_WORDS.has(word) && !["mein","ke","ki","ka","kya","bare","batao","hain","hai","aur","sath","aik","ek","konsi","konse","konsa","konsay"].includes(word));
-  const matches = findLocalKnowledge(message);
-  if (matches.length && topicQuery.length) {
-    const answer = matches.map((item) => {
-      const hasMap = /https:\\/\\/maps\\.app\\.goo\\.gl\\//.test(item.details);
-      return `${item.title}: ${item.details}${asksMap && !hasMap ? "\\nIndividual map link is not available in the portal records yet." : ""}`;
-    }).join("\\n\\n");
-    return answer;
-  }
-
-  if (/\\b(m-?12|motorway|motorway)\\b/.test(normalized)) {
+  if (/\b(m[\s-]?12|motorway)\b/.test(normalized)) {
     const roads = ALL_LOCAL_KNOWLEDGE.find((item) => /Roads serving Bhagwal/i.test(item.title));
     return roads?.details || "The Bhagwal project mentions M-12 (Kharian–Sambrial) as a nearby motorway project. Its current completion and traffic status have not been verified in the portal.";
   }
 
-  if (/\\b(flyover|overpass)\\b|فلائی اوور/.test(normalized)) {
+  if (/\b(flyover|overpass)\b|فلائی اوور/.test(normalized)) {
     return inUrdu
       ? "Bhagwal ke qareeb flyover ka zikr aap ne kiya hai, lekin portal ke mojooda record mein is ki tasdeeq shuda location ya tafseel darj nahi. Agar aap us ka ilaqa ya map pin bhej dein to hum sahi maloomat shamil kar sakte hain."
       : "Bhagwal ke qareeb flyover ka zikr mila hai, lekin portal ke record mein abhi is ki tasdeeq shuda location ya tafseel nahi. Agar aap us ka ilaqa ya map pin bhej dein to sahi maloomat shamil ki ja sakti hai.";
   }
 
-  if (/\\b(baba muhammad hussain morh|muhammad hussain morh|chappar)\\b/.test(normalized)) {
+  if (/\b(baba muhammad hussain morh|muhammad hussain morh|chappar)\b/.test(normalized)) {
     return inUrdu
       ? "Is jagah ke bare mein Bhagwal portal ke mojooda record mein tasdeeq shuda tafseel maujood nahi. Agar aap iska local naam, qareebi nishani ya map link share kar dein to maloomat durust tareeqe se shamil ki ja sakti hai."
       : "Bhagwal portal ke mojooda record mein is jagah ki tasdeeq shuda tafseel maujood nahi. Agar aap iska qareebi ilaqa ya map link share kar dein to main sahi maloomat dene mein madad kar sakta hoon.";
   }
 
+
+  // Prefer a relevant topic record; never let generic "Bhagwal" context beat a specific question.
+  const topicWords = normalized.match(/[\p{L}\p{N}]+/gu) || [];
+  const topicQuery = topicWords.filter((word) => !STOP_WORDS.has(word) && !["mein","ke","ki","ka","kya","bare","batao","hain","hai","aur","sath","aik","ek","konsi","konse","konsa","konsay"].includes(word));
+  const matches = findLocalKnowledge(message);
+  if (matches.length && topicQuery.length) {
+    const answer = matches.map((item) => {
+      const hasMap = /https:\/\/maps\.app\.goo\.gl\//.test(item.details);
+      return `${item.title}: ${item.details}${asksMap && !hasMap ? "\nIndividual map link is not available in the portal records yet." : ""}`;
+    }).join("\n\n");
+    return answer;
+  }
+
+
   if (asksMap) {
-    if (/office|union council|uc\\b|یونین کونسل/.test(normalized)) {
+    if (/office|union council|uc\b|یونین کونسل/.test(normalized)) {
       return `Union Council Bhagwal office map: ${BHAGWAL_MAP_URLS.unionCouncilOffice}`;
     }
     if (/nearby|surrounding|regional|area|قریبی|آس پاس/.test(normalized)) {
       const nearby = ALL_LOCAL_KNOWLEDGE.find((item) => item.category === "Nearby villages");
-      return [nearby?.details, `Bhagwal village map: ${BHAGWAL_MAP_URLS.village}`].filter(Boolean).join("\\n\\n");
+      return [nearby?.details, `Bhagwal village map: ${BHAGWAL_MAP_URLS.village}`].filter(Boolean).join("\n\n");
     }
     return `Bhagwal village, Kharian Tehsil, Gujrat District, Punjab, Pakistan: ${BHAGWAL_MAP_URLS.village}`;
   }
