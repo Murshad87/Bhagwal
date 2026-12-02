@@ -83,26 +83,26 @@ function findLocalKnowledge(message) {
 
 function directLocalAnswer(message) {
   const normalized = message.toLocaleLowerCase();
-  const asksMap = /\\b(map|maps|location|loction|directions|where|nearby|surrounding area|pin)\\b/.test(normalized) ||
+  const asksMap = /\b(map|maps|location|loction|directions|where|nearby|surrounding area|pin)\b/.test(normalized) ||
     /نقشہ|مقام|کہاں|قریبی|لوکیشن/.test(normalized);
 
   // Specific place knowledge takes priority over the general village map.
   const matches = findLocalKnowledge(message);
   if (matches.length) {
     const answer = matches.map((item) => {
-      const hasMap = /https:\\/\\/maps\\.app\\.goo\\.gl\\//.test(item.details);
-      return `${item.title}: ${item.details}${asksMap && !hasMap ? "\\nIndividual map link is not available in the portal records yet." : ""}`;
-    }).join("\\n\\n");
+      const hasMap = /https:\/\/maps\.app\.goo\.gl\//.test(item.details);
+      return `${item.title}: ${item.details}${asksMap && !hasMap ? "\nIndividual map link is not available in the portal records yet." : ""}`;
+    }).join("\n\n");
     return answer;
   }
 
   if (asksMap) {
-    if (/office|union council|uc\\b|یونین کونسل/.test(normalized)) {
+    if (/office|union council|uc\b|یونین کونسل/.test(normalized)) {
       return `Union Council Bhagwal office map: ${BHAGWAL_MAP_URLS.unionCouncilOffice}`;
     }
     if (/nearby|surrounding|regional|area|قریبی|آس پاس/.test(normalized)) {
       const nearby = ALL_LOCAL_KNOWLEDGE.find((item) => item.category === "Nearby villages");
-      return [nearby?.details, `Bhagwal village map: ${BHAGWAL_MAP_URLS.village}`].filter(Boolean).join("\\n\\n");
+      return [nearby?.details, `Bhagwal village map: ${BHAGWAL_MAP_URLS.village}`].filter(Boolean).join("\n\n");
     }
     return `Bhagwal village, Kharian Tehsil, Gujrat District, Punjab, Pakistan: ${BHAGWAL_MAP_URLS.village}`;
   }
