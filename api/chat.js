@@ -229,11 +229,13 @@ export default async function handler(req, res) {
 
     const liveData = await loadBhagwalReferenceData();
     const groundedAnswer = directLocalAnswer(message, liveData.businesses);
-    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
-    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-    if (groundedAnswer && (!accountId || !apiToken)) {
+    // Return verified local answers directly. This prevents the language model from
+    // replacing a precise village fact with unrelated generic context or an empty reply.
+    if (groundedAnswer) {
       return sendJson(res, 200, { answer: groundedAnswer, source: "Bhagwal project reference" });
     }
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
     if (!accountId || !apiToken) {
       return sendJson(res, 200, {
         answer: groundedAnswer || "I’m the assistant for Bhagwal village in Kharian Tehsil, Gujrat District, Punjab, Pakistan. I don’t have a verified answer to that question yet. Please ask about documented village locations, landmarks, schools, or nearby villages.",
