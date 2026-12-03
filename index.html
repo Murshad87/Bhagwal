@@ -176,6 +176,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 
   <style>
     :root {
@@ -595,6 +596,131 @@
         height: 420px;
       }
     }
+
+    /* Social Hub layout (plain CSS; no Tailwind dependency) */
+    #social-hub.social-hub {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 22px;
+    }
+
+    .social-hub-inner {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .social-hub-intro {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .social-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid #dce9e6;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 3px 12px rgba(16, 33, 35, 0.05);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+      text-decoration: none;
+    }
+
+    .social-card-icon {
+      display: inline-flex;
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: #eaf3f2;
+      color: var(--primary-dark);
+      font-size: 27px;
+    }
+
+    .social-card-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 4px;
+    }
+
+    .social-card-copy strong {
+      color: var(--primary-dark);
+      font-size: 1.08rem;
+    }
+
+    .social-card-copy > span:not(.social-card-action) {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .social-card-action {
+      margin-top: 5px;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .mastodon-updates {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #e7eeee;
+    }
+
+    .mastodon-updates h3 {
+      margin-bottom: 14px;
+    }
+
+    #mastodon-feed {
+      display: grid;
+      gap: 12px;
+    }
+
+    #mastodon-feed article {
+      padding: 16px;
+      border: 1px solid #e2e8e8;
+      border-radius: 12px;
+      background: #f8fbfb;
+    }
+
+    #mastodon-feed p {
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 600px) {
+      #social-hub.social-hub {
+        padding: 18px 14px;
+      }
+
+      .social-hub-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .social-card {
+        padding: 15px;
+      }
+    }
+
   </style>
 
   <meta name="author" content="Murshad87" />
@@ -984,61 +1110,59 @@
         </figure>
       </div>
     </section>
-<section id="social-hub" class="my-10 px-4">
-  <div class="mx-auto max-w-5xl">
-    <h2 class="mb-3 text-3xl font-bold text-emerald-700">
-      Bhagwal Social Hub
-    </h2>
-
-    <p class="mb-6 text-gray-600">
-      Follow Bhagwal on our official social media platforms
-      and stay connected with the latest updates.
+<section id="social-hub" class="social-hub">
+  <div class="social-hub-inner">
+    <h2>Bhagwal Social Hub</h2>
+    <p class="social-hub-intro">
+      Follow Bhagwal on our official social media platforms and stay connected with the latest updates.
     </p>
 
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
-      <a href="https://mastodon.social/@bhagwalkharian"
-         target="_blank" rel="noopener noreferrer"
-         class="rounded-xl border border-emerald-200 bg-white p-5 shadow-sm">
-        <h3 class="text-xl font-bold text-emerald-700">Mastodon</h3>
-        <p class="mt-2 text-gray-600">Follow our community updates.</p>
-        <span class="mt-3 inline-block font-semibold text-emerald-700">Visit Profile →</span>
+    <div class="social-hub-grid">
+      <a class="social-card" href="https://mastodon.social/@bhagwalkharian"
+         target="_blank" rel="noopener noreferrer" aria-label="Follow Bhagwal on Mastodon">
+        <span class="social-card-icon"><i class="fa-brands fa-mastodon" aria-hidden="true"></i></span>
+        <span class="social-card-copy">
+          <strong>Mastodon</strong>
+          <span>Follow our community updates.</span>
+          <span class="social-card-action">Visit Profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </span>
       </a>
 
-      <a href="https://www.youtube.com/@bhagwal.kharian"
-         target="_blank" rel="noopener noreferrer"
-         class="rounded-xl border border-emerald-200 bg-white p-5 shadow-sm">
-        <h3 class="text-xl font-bold text-emerald-700">YouTube</h3>
-        <p class="mt-2 text-gray-600">Watch Bhagwal videos and stories.</p>
-        <span class="mt-3 inline-block font-semibold text-emerald-700">Visit Channel →</span>
+      <a class="social-card" href="https://www.youtube.com/@bhagwal.kharian"
+         target="_blank" rel="noopener noreferrer" aria-label="Watch Bhagwal on YouTube">
+        <span class="social-card-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+        <span class="social-card-copy">
+          <strong>YouTube</strong>
+          <span>Watch Bhagwal videos and stories.</span>
+          <span class="social-card-action">Visit Channel <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </span>
       </a>
 
-      <a href="https://www.facebook.com/Bhagwal.Kharian"
-         target="_blank" rel="noopener noreferrer"
-         class="rounded-xl border border-emerald-200 bg-white p-5 shadow-sm">
-        <h3 class="text-xl font-bold text-emerald-700">Facebook</h3>
-        <p class="mt-2 text-gray-600">Follow our official Creator Page.</p>
-        <span class="mt-3 inline-block font-semibold text-emerald-700">Visit Page →</span>
+      <a class="social-card" href="https://www.facebook.com/Bhagwal.Kharian"
+         target="_blank" rel="noopener noreferrer" aria-label="Follow Bhagwal on Facebook">
+        <span class="social-card-icon"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>
+        <span class="social-card-copy">
+          <strong>Facebook</strong>
+          <span>Follow our official Creator Page.</span>
+          <span class="social-card-action">Visit Page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </span>
       </a>
 
-      <a href="https://www.tiktok.com/@bhagwal.kharian"
-         target="_blank" rel="noopener noreferrer"
-         class="rounded-xl border border-emerald-200 bg-white p-5 shadow-sm">
-        <h3 class="text-xl font-bold text-emerald-700">TikTok</h3>
-        <p class="mt-2 text-gray-600">Discover Bhagwal short videos.</p>
-        <span class="mt-3 inline-block font-semibold text-emerald-700">Visit Profile →</span>
+      <a class="social-card" href="https://www.tiktok.com/@bhagwal.kharian"
+         target="_blank" rel="noopener noreferrer" aria-label="Follow Bhagwal on TikTok">
+        <span class="social-card-icon"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></span>
+        <span class="social-card-copy">
+          <strong>TikTok</strong>
+          <span>Discover Bhagwal short videos.</span>
+          <span class="social-card-action">Visit Profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </span>
       </a>
-
     </div>
-        <div class="mt-8">
-      <h3 class="mb-4 text-2xl font-bold text-emerald-700">
-        Latest Mastodon Updates
-      </h3>
 
-      <div id="mastodon-feed"
-           class="space-y-4"
-           aria-live="polite">
-        <p class="text-gray-600">Loading latest updates...</p>
+    <div class="mastodon-updates">
+      <h3>Latest Mastodon Updates</h3>
+      <div id="mastodon-feed" aria-live="polite">
+        <p>Loading latest updates...</p>
       </div>
     </div>
   </div>
