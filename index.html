@@ -12,8 +12,6 @@
   </script>
   <meta name="google-site-verification" content=" googlebf8902e01c2ffc10.html" />
 <meta name="msvalidate.01" content="8B5859A2AAD8099E7133EF2F70BCEC07" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1728991947474815"
-     crossorigin="anonymous"></script>
   <link rel="me" href="https://mastodon.social/@bhagwalkharian" />
   <link rel="me" href="https://bsky.app/profile/bhagwal.pk" />
 
@@ -997,6 +995,459 @@
         Bhagwal, Kharian and Bhagwal, Gujrat are common local references used to identify this place.
       </p>
     </section>
+
+<style>
+  /* Bhagwal.pk – Population & Official Fact Sheet */
+  #bhagwal-facts {
+    --bhagwal-teal: #2c7a7b;
+    --bhagwal-bg: #f6f7f8;
+    --bhagwal-border: #e2e8e8;
+    --bhagwal-text: #263238;
+    color: var(--bhagwal-text);
+    line-height: 1.7;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  #bhagwal-facts .bhagwal-section {
+    margin: 28px 0;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--bhagwal-border);
+    border-radius: 12px;
+  }
+
+  #bhagwal-facts h2 {
+    color: var(--bhagwal-teal);
+    font-size: 1.45rem;
+    line-height: 1.4;
+    margin: 0 0 16px;
+  }
+
+  #bhagwal-facts h3 {
+    color: var(--bhagwal-teal);
+    font-size: 1.1rem;
+    margin: 22px 0 12px;
+  }
+
+  #bhagwal-facts p {
+    margin: 0 0 14px;
+  }
+
+  #bhagwal-facts strong {
+    font-weight: 700;
+  }
+
+  /* Population statistics */
+  #bhagwal-facts .population-highlight {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  #bhagwal-facts .stat-card {
+    padding: 16px 12px;
+    text-align: center;
+    background: var(--bhagwal-bg);
+    border: 1px solid var(--bhagwal-border);
+    border-radius: 10px;
+  }
+
+  #bhagwal-facts .stat-card strong {
+    display: block;
+    color: var(--bhagwal-teal);
+    font-size: 1.4rem;
+  }
+
+  #bhagwal-facts .stat-card span {
+    display: block;
+    font-size: 0.88rem;
+  }
+
+  /* Union Council history */
+  #bhagwal-facts .uc-history {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  #bhagwal-facts .uc-step {
+    position: relative;
+    padding: 18px 12px;
+    text-align: center;
+    background: var(--bhagwal-bg);
+    border: 1px solid var(--bhagwal-border);
+    border-radius: 10px;
+  }
+
+  #bhagwal-facts .uc-step .uc-label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+
+  #bhagwal-facts .uc-step strong {
+    display: block;
+    color: var(--bhagwal-teal);
+    font-size: 1.55rem;
+  }
+
+  #bhagwal-facts .uc-current {
+    border: 2px solid var(--bhagwal-teal);
+    background: #f0f8f8;
+  }
+
+  #bhagwal-facts .uc-current .uc-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 9px;
+    color: #fff;
+    background: var(--bhagwal-teal);
+    border-radius: 20px;
+    font-size: 0.75rem;
+  }
+
+  /* Official fact sheet table */
+  #bhagwal-facts .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+    border: 1px solid var(--bhagwal-border);
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #bhagwal-facts table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  #bhagwal-facts th,
+  #bhagwal-facts td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--bhagwal-border);
+    vertical-align: top;
+  }
+
+  #bhagwal-facts th {
+    color: #fff;
+    background: var(--bhagwal-teal);
+    font-weight: 600;
+  }
+
+  #bhagwal-facts tbody tr:nth-child(even) {
+    background: var(--bhagwal-bg);
+  }
+
+  #bhagwal-facts tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  #bhagwal-facts code {
+    padding: 2px 5px;
+    background: #eef1f1;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  #bhagwal-facts .fact-note {
+    margin-top: 16px;
+    padding: 13px 15px;
+    background: var(--bhagwal-bg);
+    border-left: 4px solid var(--bhagwal-teal);
+    border-radius: 5px;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    #bhagwal-facts .bhagwal-section {
+      padding: 17px 14px;
+    }
+
+    #bhagwal-facts h2 {
+      font-size: 1.25rem;
+    }
+
+    #bhagwal-facts .population-highlight,
+    #bhagwal-facts .uc-history {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    #bhagwal-facts .stat-card {
+      padding: 12px;
+    }
+
+    #bhagwal-facts .uc-step {
+      padding: 13px;
+    }
+  }
+</style>
+
+<div id="bhagwal-facts">
+
+  <!-- POPULATION AND DEMOGRAPHICS -->
+  <section class="bhagwal-section"
+    id="population-demographics"
+    aria-labelledby="population-heading">
+
+    <h2 id="population-heading">
+      Population &amp; Demographics (2023 Census)
+    </h2>
+
+    <p>
+      According to the 2023 Digital Census conducted by the
+      Pakistan Bureau of Statistics (PBS), the recorded resident
+      population of <strong>Bhagwal Patwar Circle (BHAGWAL PC)</strong>
+      is <strong>12,363</strong>, comprising 5,884 males and
+      6,479 females. This represents an increase from 10,669
+      recorded in the 2017 Census.
+    </p>
+
+    <div class="population-highlight">
+
+      <div class="stat-card">
+        <strong>12,363</strong>
+        <span>2023 Population</span>
+      </div>
+
+      <div class="stat-card">
+        <strong>5,884</strong>
+        <span>Male Population</span>
+      </div>
+
+      <div class="stat-card">
+        <strong>6,479</strong>
+        <span>Female Population</span>
+      </div>
+
+    </div>
+
+    <p>
+      The recorded literacy rate is <strong>82.8%</strong>,
+      including 87.2% for males and 78.9% for females,
+      highlighting the area's educational foundation.
+    </p>
+
+    <p>
+      These census figures represent residents enumerated within
+      the specified census area in Pakistan. They do not include
+      Bhagwal-origin families permanently residing overseas,
+      including communities across Europe, the United Kingdom,
+      the United States of America and the Middle East.
+    </p>
+
+    <p>
+      When considering the overseas diaspora and neighbouring
+      settlements associated with the wider Union Council
+      Bhagwal community, the broader community is estimated
+      to exceed <strong>20,000 people</strong>. This is a
+      community estimate, not an official census figure.
+    </p>
+
+  </section>
+
+
+  <!-- OFFICIAL FACT SHEET -->
+  <section class="bhagwal-section"
+    id="official-fact-sheet"
+    aria-labelledby="fact-sheet-heading">
+
+    <h2 id="fact-sheet-heading">
+      Official Administrative, Transport &amp; Geographic Fact Sheet
+    </h2>
+
+    <p>
+      Administrative, postal, transport, educational and geographic
+      identifiers associated with
+      <strong>Bhagwal, Kharian Tehsil, Gujrat District,
+      Punjab, Pakistan</strong>.
+    </p>
+
+
+    <!-- UNION COUNCIL HISTORY -->
+    <div id="union-council-history">
+
+      <h3>Union Council History of Bhagwal</h3>
+
+      <p>
+        Bhagwal has been associated with different Union Council
+        identification numbers over successive administrative
+        arrangements. The historical sequence is:
+      </p>
+
+      <div class="uc-history">
+
+        <div class="uc-step">
+          <span class="uc-label">Previously</span>
+          <strong>UC-66</strong>
+        </div>
+
+        <div class="uc-step">
+          <span class="uc-label">Then</span>
+          <strong>UC-92</strong>
+        </div>
+
+        <div class="uc-step uc-current">
+          <span class="uc-label">Currently</span>
+          <strong>UC-43</strong>
+          <span class="uc-status">Current</span>
+        </div>
+
+      </div>
+
+      <p class="fact-note">
+        <strong>Administrative identity:</strong>
+        Union Council Bhagwal, Kharian Tehsil,
+        Gujrat District, Punjab, Pakistan.
+      </p>
+
+    </div>
+
+
+    <!-- ADMINISTRATIVE AND GEOGRAPHIC RECORDS -->
+    <h3>Administrative &amp; Geographic Records</h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Category / Attribute</th>
+            <th>Recorded Information</th>
+            <th>Reference Source</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td><strong>Revenue Estate &amp; Hadbast</strong></td>
+            <td>
+              Mouza Bhagwal<br>
+              Hadbast No. <strong>0000038</strong><br>
+              Bhagwal Patwar Circle (<code>BHAGWAL PC</code>)
+            </td>
+            <td>PBS / PLRA</td>
+          </tr>
+
+          <tr>
+            <td><strong>Union Council History</strong></td>
+            <td>
+              Previously: <strong>UC-66</strong><br>
+              Then: <strong>UC-92</strong><br>
+              Currently: <strong>UC-43</strong>
+            </td>
+            <td>Local Government Punjab / ECP Punjab</td>
+          </tr>
+
+          <tr>
+            <td><strong>Postal Code</strong></td>
+            <td><strong>50151</strong> (Kharian GPO Circle)</td>
+            <td>Pakistan Post</td>
+          </tr>
+
+          <tr>
+            <td><strong>Telephone Area Code</strong></td>
+            <td>
+              <strong>0537</strong><br>
+              International: <code>+92-537</code>
+            </td>
+            <td>PTCL / PTA Pakistan</td>
+          </tr>
+
+          <tr>
+            <td><strong>Police Jurisdiction</strong></td>
+            <td>
+              Police Station Guliana
+              (Kharian Circle, Gujrat Police)
+            </td>
+            <td>Punjab Police</td>
+          </tr>
+
+          <tr>
+            <td><strong>Nearest Railway Junction</strong></td>
+            <td>
+              <strong>Lalamusa Junction Railway Station</strong>
+              (<code>LLM</code>)<br>
+              Kharian Cantt Station (<code>KRN</code>)
+            </td>
+            <td>Pakistan Railways</td>
+          </tr>
+
+          <tr>
+            <td><strong>Nearest Airports</strong></td>
+            <td>
+              <strong>Sialkot International Airport</strong>
+              (<code>SKT</code>)<br>
+              <strong>Islamabad International Airport</strong>
+              (<code>ISB</code>)<br>
+              <strong>Allama Iqbal International Airport, Lahore</strong>
+              (<code>LHE</code>)
+            </td>
+            <td>Pakistan Civil Aviation Authority</td>
+          </tr>
+
+          <tr>
+            <td><strong>Coordinates &amp; Elevation</strong></td>
+            <td>
+              <code>32.8213957° N, 73.9552418° E</code><br>
+              Elevation: <strong>302 m (991 ft)</strong>
+            </td>
+            <td>Survey of Pakistan / GeoNames</td>
+          </tr>
+
+          <tr>
+            <td><strong>Government Boys High School</strong></td>
+            <td>
+              GHS Bhagwal<br>
+              EMIS Code: <strong>34220017</strong><br>
+              Established: <strong>1927</strong>
+            </td>
+            <td>School Education Department Punjab</td>
+          </tr>
+
+          <tr>
+            <td><strong>Government Girls High School</strong></td>
+            <td>
+              GGHS Bhagwal<br>
+              EMIS Code: <strong>34220052</strong>
+            </td>
+            <td>School Education Department Punjab</td>
+          </tr>
+
+          <tr>
+            <td><strong>Global GIS Identifiers</strong></td>
+            <td>
+              Wikidata: <code>Q4900664</code><br>
+              GeoNames: <code>1182851</code><br>
+              OSM Node: <code>9408508272</code><br>
+              NGA GNS: <code>-2756501</code><br>
+              Getty TGN: <code>7905262</code>
+            </td>
+            <td>
+              Wikimedia / US NGA / Getty Research Institute
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fact-note">
+      <strong>About this information:</strong>
+      Population figures refer to the specified PBS census area.
+      Administrative identifiers and other records should be
+      checked against the latest relevant government registers
+      when official confirmation is required.
+    </p>
+
+  </section>
+
+</div>
 
     <section id="gallery">
       <h2>Village & Masjid Images</h2>
