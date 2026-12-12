@@ -30,7 +30,16 @@
     });
   }
 </script>
-
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "a342310d-28bc-48ac-ae9c-9ce3668e8b1b",
+    });
+  });
+</script>
+  
   <title>Bhagwal Village, Kharian Tehsil | Gujrat, Punjab, Pakistan</title>
   <meta
     name="description"
