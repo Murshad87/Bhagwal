@@ -837,7 +837,100 @@
         <strong>Sons of the Soil</strong>
        <span>Martyrs, Ghazis &amp; War Veterans</span>
      </a>
-        
+        <style>
+  .blood-modern-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
+    border: 1px solid #fed7d7;
+    border-left: 5px solid #c53030;
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: #243238;
+    box-shadow: 0 4px 12px rgba(197, 48, 48, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .blood-modern-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(197, 48, 48, 0.15);
+    border-color: #fc8181;
+  }
+  .blood-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fee2e2;
+    color: #c53030;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .blood-card-body { flex: 1; }
+  .blood-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+  }
+  .blood-card-top h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    color: #9b2c2c;
+    font-weight: 700;
+  }
+  .live-pulse-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #c53030;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    animation: pulseAnim 1.4s infinite;
+  }
+  @keyframes pulseAnim {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.4); }
+  }
+  .blood-card-body p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #53666b;
+    line-height: 1.4;
+  }
+  .blood-arrow {
+    font-size: 1.2rem;
+    color: #c53030;
+    font-weight: 700;
+  }
+</style>
+
+<a href="blood.html" class="blood-modern-card">
+  <div class="blood-icon-wrap">🩸</div>
+  <div class="blood-card-body">
+    <div class="blood-card-top">
+      <h3>Blood Donors &amp; Alerts</h3>
+      <span class="live-pulse-badge"><span class="pulse-dot"></span> Live Alerts</span>
+    </div>
+    <p>Emergency Blood Network, Volunteer Registry &amp; Instant Mobile Push Alerts</p>
+  </div>
+  <span class="blood-arrow">→</span>
+</a>
+
       </div>
     </section>
 <!-- 📢 Bhagwal Announcements & Events Board -->
