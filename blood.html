@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bhagwal Blood Donors Network & Emergency Community Alerts — Kharian, Gujrat, Punjab, Pakistan.">
+  <meta name="theme-color" content="#2c7a7b">
+
+  <title>Blood Donors & Emergency Alerts | Bhagwal</title>
+
+  <!-- OneSignal Mobile Push Notifications -->
+  <script src="https://onesignal.com" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "a342310d-28bc-48ac-ae9c-9ce3668e8b1b",
+      });
+    });
+  </script>
+
+  <style>
+    :root {
+      --primary: #2c7a7b;
+      --primary-dark: #205f60;
+      --danger: #c53030;
+      --danger-bg: #fff5f5;
+      --ink: #243238;
+      --muted: #627176;
+      --surface: #ffffff;
+      --background: #f6f7f8;
+      --border: #e2e8e9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--background);
+      line-height: 1.65;
+    }
+
+    .site-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 17px 20px;
+    }
+
+    .header-inner, main, .footer-inner {
+      width: min(100% - 36px, 1040px);
+      margin: 0 auto;
+    }
+
+    .brand {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .brand span { margin-left: 7px; }
+
+    main { padding: 34px 0 56px; }
+
+    .back-link {
+      display: inline-block;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    /* Emergency Alert Banner (Hide karne ke liye style="display:none;" kar dein) */
+    .emergency-banner {
+      background: var(--danger-bg);
+      border: 2px solid var(--danger);
+      border-left: 8px solid var(--danger);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .emergency-banner h3 { margin: 0 0 4px; color: var(--danger); font-size: 1.15rem; }
+    .emergency-banner p { margin: 0; font-size: 0.95rem; }
+
+    .call-btn {
+      background: var(--danger);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(25px, 5vw, 42px);
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      color: var(--primary-dark);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    h1 { margin: 0; color: var(--primary-dark); font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
+    .urdu-title { display: block; color: var(--primary); font-size: 1.3rem; font-weight: 700; margin: 6px 0 12px; }
+    .intro { max-width: 720px; margin: 0 auto 18px; color: var(--muted); }
+
+    .notify-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .notify-btn:hover { background: var(--primary-dark); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      border-bottom: 2px solid #f0f7f7;
+      padding-bottom: 8px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: .88rem; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: .95rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover { background: var(--primary-dark); }
+
+    .donor-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .donor-item:last-child { border-bottom: none; }
+
+    .blood-tag {
+      background: var(--danger);
+      color: #fff;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: .88rem;
+      min-width: 46px;
+      text-align: center;
+    }
+
+    .donor-info { flex: 1; margin-left: 12px; }
+    .donor-info strong { display: block; font-size: .96rem; }
+    .donor-info span { font-size: .84rem; color: var(--muted); }
+
+    .req-link {
+      font-size: .82rem;
+      background: #f0f7f7;
+      color: var(--primary-dark);
+      padding: 6px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 18px 0;
+      font-size: .9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Bhagwal <span lang="ur">بھگوال</span></a>
+    </div>
+  </header>
+
+  <main>
+    <a class="back-link" href="index.html">← Back to Bhagwal Home</a>
+
+    <!-- LIVE EMERGENCY ALERT (Zaroorat na ho to style="display:none;" kar dein) -->
+    <div class="emergency-banner" style="display:none;" id="liveBloodAlert">
+      <div>
+        <h3>🚨 URGENT COMMUNITY / BLOOD ALERT — BHAGWAL</h3>
+        <p><strong>Details:</strong> Emergency appeal for Bhagwal community. Contact admin immediately.</p>
+      </div>
+      <a href="mailto:info@bhagwal.pk?subject=Urgent%20Emergency%20Response" class="call-btn">📩 Respond Now</a>
+    </div>
+
+    <section class="hero">
+      <p class="eyebrow">Community Welfare &amp; Alerts</p>
+      <h1>🩸 Bhagwal Blood Donors &amp; Emergency Alerts</h1>
+      <span class="urdu-title" lang="ur">بلڈ ڈونرز نیٹ ورک اور ہنگامی اعلانات</span>
+      <p class="intro">
+        Join Bhagwal’s volunteer blood donor network or enable instant mobile notifications to receive urgent blood appeals, disaster warnings, and community alerts.
+      </p>
+      <button class="notify-btn" onclick="OneSignalDeferred.push(function(OneSignal) { OneSignal.Slidedown.promptPush(); });">
+        🔔 Enable Mobile Push Alerts
+      </button>
+    </section>
+
+    <div class="grid-2">
+      <!-- Donor Registration -->
+      <div class="card">
+        <h2>Register as a Volunteer Donor</h2>
+        <form action="mailto:info@bhagwal.pk?subject=New%20Blood%20Donor%20Registration" method="post" enctype="text/plain">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="Name" placeholder="e.g. Muhammad Ali" required>
+          </div>
+          <div class="form-group">
+            <label>Blood Group *</label>
+            <select name="Blood Group" required>
+              <option value="">-- Select Blood Group --</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mohalla / Location *</label>
+            <input type="text" name="Location" placeholder="e.g. Bhagwal / Kharian" required>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Mobile Number (Kept Private) *</label>
+            <input type="tel" name="Phone" placeholder="03XX-XXXXXXX" required>
+          </div>
+          <button type="submit" class="submit-btn">Submit Donor Registration</button>
+        </form>
+      </div>
+
+      <!-- Verified Donors List -->
+      <div class="card">
+        <h2>Verified Volunteer Donors</h2>
+        <p style="font-size:.85rem; color:var(--muted); margin-top:0;">Phone numbers are kept private for security. Contact admin to connect immediately.</p>
+
+        <div class="donor-item">
+          <span class="blood-tag">O+</span>
+          <div class="donor-info">
+            <strong>Volunteer Donor #01</strong>
+            <span>Bhagwal, Kharian</span>
+          </div>
+          <a href="mailto:info@bhagwal.pk?subject=Urgent%20Blood%20Request%20-%20Donor%2001%20(O+)" class="req-link">Request</a>
+        </div>
+
+        <div class="donor-item">
+          <span class="blood-tag">B+</span>
+          <div class="donor-info">
+            <strong>Volunteer Donor #02</strong>
+            <span>Bhagwal, Kharian</span>
+          </div>
+          <a href="mailto:info@bhagwal.pk?subject=Urgent%20Blood%20Request%20-%20Donor%2002%20(B+)" class="req-link">Request</a>
+        </div>
+
+        <div class="donor-item">
+          <span class="blood-tag">A+</span>
+          <div class="donor-info">
+            <strong>Volunteer Donor #03</strong>
+            <span>Bhagwal, Kharian</span>
+          </div>
+          <a href="mailto:info@bhagwal.pk?subject=Urgent%20Blood%20Request%20-%20Donor%2003%20(A+)" class="req-link">Request</a>
+        </div>
+      </div>
+    </div>
