@@ -2019,15 +2019,232 @@ loadMastodonFeed();
       </div>
     </section>
 
- <footer style="text-align: center; padding: 24px 16px; margin-top: 30px; border-top: 1px solid #ddd; font-size: 14px; background-color: #f8fafc; color: #334155;">
-  <p style="margin: 0 0 12px 0;">© 2026 <strong>Bhagwal.pk</strong> – Digital Village Initiative by <strong>Murshad87</strong>. All Rights Reserved.</p>
-  <p style="margin: 0;">
-    <a href="/privacy-policy.html" style="display: inline-block; padding: 6px 14px; margin: 4px; background-color: #2c7a7b; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 500;">Privacy Policy</a>
-    <a href="/disclaimer.html" style="display: inline-block; padding: 6px 14px; margin: 4px; background-color: #2c7a7b; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 500;">Disclaimer</a>
-    <a href="mailto:info@bhagwal.pk" style="display: inline-block; padding: 6px 14px; margin: 4px; background-color: #2c7a7b; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 500;">Contact Us</a>
-  </p>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+  .bhagwal-main-footer {
+    background-color: #2c7a7b;
+}
+  .bhagwal-footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .bhagwal-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+  }
+
+  .bhagwal-logo-box {
+    width: 60px;
+    height: 60px;
+    border: 3px solid #ffffff;
+    border-radius: 8px 8px 30px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .bhagwal-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin: 0;
+    color: #ffffff;
+  }
+
+  .bhagwal-follow-heading {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  .bhagwal-gold-line {
+    width: 65px;
+    height: 3px;
+    background-color: #f3b722;
+    margin-bottom: 20px;
+  }
+
+  .bhagwal-social-icons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+  }
+
+  .bhagwal-social-icons a {
+    width: 42px;
+    height: 42px;
+    background-color: #ffffff;
+    color: #f3b722;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    transition: 0.2s ease;
+  }
+
+  .bhagwal-social-icons a:hover {
+    transform: translateY(-3px);
+    background-color: #f3b722;
+    color: #13542d;
+  }
+
+  .bhagwal-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+    color: #e0ece4;
+  }
+
+  .bhagwal-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bhagwal-footer-links a {
+    display: inline-block;
+    padding: 7px 14px;
+    background-color: #2c7a7b;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: 0.2s ease;
+  }
+
+  .bhagwal-footer-links a:hover {
+    background-color: #f3b722;
+    color: #13542d;
+  }
+
+  @media (max-width: 600px) {
+    .bhagwal-main-footer {
+      padding: 35px 16px 22px;
+    }
+
+    .bhagwal-footer-bottom {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .bhagwal-footer-links {
+      justify-content: center;
+    }
+  }
+</style>
+
+<footer class="bhagwal-main-footer">
+  <div class="bhagwal-footer-container">
+
+    <!-- Brand Logo & Name -->
+    <div class="bhagwal-header">
+      <div class="bhagwal-logo-box">
+        <i class="fa-solid fa-mosque"></i>
+      </div>
+      <h2 class="bhagwal-title">
+        BHAGWAL.PK<br>DIGITAL VILLAGE
+      </h2>
+    </div>
+
+    <!-- Follow Us -->
+    <div class="bhagwal-follow-heading">Follow Us :</div>
+    <div class="bhagwal-gold-line"></div>
+
+    <!-- Social Media Icons -->
+    <div class="bhagwal-social-icons">
+
+      <a href="https://www.facebook.com/Bhagwal.Kharian.PK"
+         target="_blank" rel="noopener noreferrer"
+         title="Bhagwal Official Facebook Page" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+
+      <a href="https://www.youtube.com/@bhagwal.kharian"
+         target="_blank" rel="noopener noreferrer"
+         title="Bhagwal YouTube Channel" aria-label="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+
+      <a href="https://www.tiktok.com/@bhagwal.pk"
+         target="_blank" rel="noopener noreferrer"
+         title="Bhagwal TikTok Profile" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+
+      <a href="https://mastodon.social/@bhagwalkharian"
+         target="_blank" rel="noopener noreferrer"
+         title="Bhagwal Mastodon Profile" aria-label="Mastodon">
+        <i class="fa-brands fa-mastodon"></i>
+      </a>
+
+      <a href="https://en.wikipedia.org/wiki/Bhagwal,_Gujrat"
+         target="_blank" rel="noopener noreferrer"
+         title="Bhagwal on Wikipedia" aria-label="Wikipedia">
+        <i class="fa-brands fa-wikipedia-w"></i>
+      </a>
+
+      <a href="mailto:info@bhagwal.pk"
+         title="Email info@bhagwal.pk" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+
+    </div>
+
+    <!-- Copyright & Footer Links -->
+    <div class="bhagwal-footer-bottom">
+
+      <div>
+        © 2026 <strong>Bhagwal.pk</strong> –
+        Digital Village Initiative by <strong>Murshad87</strong>.
+        All Rights Reserved.
+      </div>
+
+      <div class="bhagwal-footer-links">
+
+        <a href="https://en.wikipedia.org/wiki/Bhagwal,_Gujrat"
+           target="_blank" rel="noopener noreferrer">
+          Wikipedia (Bhagwal)
+        </a>
+
+        <a href="/privacy-policy.html">
+          Privacy Policy
+        </a>
+
+        <a href="/disclaimer.html">
+          Disclaimer
+        </a>
+
+        <a href="#contact">
+          Contact Us
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
 </footer>
 
-  <script src="/install.js" defer></script>
+<script src="/install.js" defer></script>
 </body>
 </html>
+
