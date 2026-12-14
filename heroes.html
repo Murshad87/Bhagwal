@@ -1,14 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Honouring the courage, sacrifices and service of Bhagwal's sons through independent historical research.">
+  <meta name="description" content="An independent historical archive honouring Bhagwal's servicemen, martyrs, Ghazis and war veterans through CWGC records and community research.">
   <meta name="theme-color" content="#2c7a7b">
-
-  <title>Bhagwal's Sons of the Soil | Bhagwal</title>
-
+  <title>Bhagwal's Sons of the Soil | Martyrs &amp; War Heroes</title>
   <style>
     :root {
       --primary: #2c7a7b;
@@ -18,12 +15,9 @@
       --surface: #fff;
       --background: #f6f7f8;
       --border: #e2e8e9;
+      --gold: #d8b477;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
@@ -31,309 +25,365 @@
       background: var(--background);
       line-height: 1.65;
     }
-
-    .site-header {
-      background: var(--primary);
-      color: #fff;
-      padding: 17px 20px;
-    }
-
-    .header-inner,
-    main,
-    .footer-inner {
-      width: min(100% - 36px, 1040px);
-      margin: 0 auto;
-    }
-
-    .brand {
-      color: #fff;
-      text-decoration: none;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: .2px;
-    }
-
-    .brand span {
-      margin-left: 7px;
-    }
-
-    main {
-      padding: 34px 0 56px;
-    }
-
-    .back-link {
-      display: inline-block;
-      color: var(--primary-dark);
-      text-decoration: none;
-      font-weight: 600;
-      margin-bottom: 22px;
-    }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
+    .site-header { background: var(--primary); color: #fff; padding: 17px 20px; }
+    .header-inner, main, .footer-inner { width: min(100% - 36px, 1140px); margin: 0 auto; }
+    .brand { color: #fff; text-decoration: none; font-size: 1.35rem; font-weight: 700; }
+    .brand span { margin-left: 7px; }
+    main { padding: 30px 0 55px; }
+    .back-link { display: inline-block; color: var(--primary-dark); text-decoration: none; font-weight: 700; margin-bottom: 20px; }
+    .back-link:hover, a:hover { text-decoration: underline; }
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: clamp(25px, 5vw, 48px);
-      box-shadow: 0 5px 20px rgba(28, 53, 58, .05);
-      text-align: center;
+      text-align: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: clamp(25px, 5vw, 46px);
+      box-shadow: 0 5px 20px rgba(28,53,58,.05); margin-bottom: 28px;
     }
-
-    .eyebrow {
-      color: var(--primary-dark);
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      margin: 0 0 9px;
+    .eyebrow { color: var(--primary-dark); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 9px; }
+    h1 { margin: 0; color: var(--primary-dark); font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.2; }
+    .subtitle { margin: 10px 0 20px; color: #53666b; font-size: clamp(1rem, 2.5vw, 1.2rem); font-weight: 700; }
+    .intro { max-width: 850px; margin: 0 auto; color: var(--muted); font-size: 1rem; }
+    .intro p { margin: 0 0 14px; }
+    .intro p:last-child { margin-bottom: 0; }
+    .urdu-copy { direction: rtl; text-align: right; font-size: 1.04rem; line-height: 1.95; }
+    .heritage-note, .research-disclaimer, .source-note {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; margin: 18px 0;
     }
-
-    h1 {
-      margin: 0;
-      color: var(--primary-dark);
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.2;
+    .heritage-note { background: #f0f7f7; border-left: 4px solid var(--primary); }
+    .heritage-note h2, .research-disclaimer h2, .source-note h2 { color: var(--primary-dark); margin: 0 0 10px; font-size: 1.15rem; }
+    .heritage-note p, .research-disclaimer p { margin: 0 0 12px; }
+    .heritage-note p:last-child, .research-disclaimer p:last-child { margin-bottom: 0; }
+    .research-disclaimer a, .source-note a { color: var(--primary-dark); font-weight: 700; }
+    .roll-heading { text-align: center; margin: 34px 0 8px; color: var(--ink); font-size: 1.55rem; }
+    .roll-intro { text-align: center; color: var(--muted); margin: 0 auto 20px; max-width: 780px; }
+    .courtesy { display: inline-block; margin-top: 16px; padding: 6px 14px; border: 1px solid #c6d9d9; border-radius: 22px; background: #f5fafa; font-size: .88rem; }
+    .courtesy a { color: var(--primary-dark); font-weight: 700; }
+    .filter-bar { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; margin: 20px 0 24px; }
+    .filter-btn {
+      padding: 8px 16px; border: 1.5px solid var(--primary); background: #fff; color: var(--primary-dark);
+      border-radius: 24px; cursor: pointer; font-weight: 700; font-size: .9rem;
     }
-
-    .subtitle {
-      margin: 12px 0 22px;
-      color: #53666b;
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      font-weight: 600;
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; }
+    .filter-btn:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .martyrs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 18px; }
+    .martyr-card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 11px; padding: 19px; box-shadow: 0 2px 8px rgba(0,0,0,.045);
+      display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
     }
-
-    .intro {
-      max-width: 760px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 1.04rem;
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .war-badge { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 12px; text-transform: uppercase; }
+    .ww1 { background: #e8f5e9; color: #1b5e20; }
+    .ww2 { background: #fff3e0; color: #9a4b00; }
+    .postwar { background: #edf0f7; color: #394b70; }
+    .serial-num { font-size: .84rem; font-weight: 700; color: #888; }
+    .martyr-card h3 { margin: 4px 0 10px; font-size: 1.18rem; color: var(--primary-dark); line-height: 1.35; }
+    .martyr-details { list-style: none; padding: 0; margin: 0 0 15px; font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; }
+    .martyr-details li { padding: 5px 0; border-bottom: 1px dashed #e9eeee; }
+    .martyr-details li:last-child { border-bottom: 0; }
+    .martyr-details strong { color: var(--ink); }
+    .cert-btn {
+      display: inline-block; text-align: center; padding: 9px 12px; background: #f1f8f5; color: var(--primary-dark);
+      border: 1px solid var(--primary); border-radius: 6px; font-size: .85rem; font-weight: 700; text-decoration: none;
     }
-
-    .section-heading {
-      margin: 34px 0 15px;
-      font-size: 1.35rem;
-      color: var(--ink);
-    }
-
-    .placeholder {
-      background: var(--surface);
-      border: 1px dashed #a9c2c3;
-      border-radius: 14px;
-      padding: 30px 22px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .placeholder-mark {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: #e8f2f2;
-      color: var(--primary-dark);
-      font-size: 1.45rem;
-    }
-
-    .placeholder h2 {
-      margin: 0 0 7px;
-      color: var(--primary-dark);
-      font-size: 1.15rem;
-    }
-
-    .heritage-note {
-      background: #f0f7f7;
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      padding: 18px 22px;
-      margin: 20px auto 0;
-      text-align: left;
-      line-height: 1.7;
-    }
-
-    .heritage-note h3 {
-      color: var(--primary-dark);
-      margin: 0 0 12px;
-      font-size: 1.08rem;
-    }
-
-    .heritage-note p {
-      margin: 0 0 12px;
-    }
-
-    .heritage-note p:last-child {
-      margin-bottom: 0;
-    }
-
-    .research-disclaimer {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px 22px;
-      margin-top: 16px;
-      text-align: left;
-      line-height: 1.7;
-    }
-
-    .research-disclaimer h3 {
-      color: var(--primary-dark);
-      margin: 0 0 10px;
-      font-size: 1.08rem;
-    }
-
-    .research-disclaimer p {
-      margin: 0 0 12px;
-    }
-
-    .research-disclaimer p:last-child {
-      margin-bottom: 0;
-    }
-
-    .research-disclaimer a {
-      color: var(--primary-dark);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .research-disclaimer a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      padding: 18px 0;
-      font-size: .9rem;
-      text-align: center;
-    }
-
+    .cert-btn:hover { background: var(--primary); color: #fff; text-decoration: none; }
+    .source-note { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 28px; }
+    .source-note strong { color: var(--primary-dark); }
+    .archive-credit { margin: 12px 0 0; color: var(--primary-dark); font-weight: 700; }
+    footer { border-top: 1px solid var(--border); color: var(--muted); padding: 18px 0; font-size: .9rem; text-align: center; }
+    [hidden] { display: none !important; }
     @media (max-width: 600px) {
-      main {
-        padding-top: 24px;
-      }
-
-      .hero {
-        border-radius: 12px;
-      }
-
-      .heritage-note,
-      .research-disclaimer {
-        padding: 16px;
-      }
+      main { padding-top: 22px; }
+      .header-inner, main, .footer-inner { width: min(100% - 26px, 1140px); }
+      .hero { border-radius: 12px; }
+      .heritage-note, .research-disclaimer, .source-note { padding: 16px; }
+      .filter-btn { padding: 8px 12px; font-size: .84rem; }
     }
   </style>
 </head>
-
 <body>
-
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">
-        Bhagwal <span lang="ur">بھگوال</span>
-      </a>
+      <a class="brand" href="index.html">Bhagwal <span lang="ur">بھگوال</span></a>
     </div>
   </header>
 
   <main>
-
-    <a class="back-link" href="index.html">
-      ← Back to Bhagwal Home
-    </a>
+    <a class="back-link" href="index.html">← Back to Bhagwal Home</a>
 
     <section class="hero" aria-labelledby="page-title">
-
-      <p class="eyebrow">Bhagwal Heritage</p>
-
-      <h1 id="page-title">
-        Bhagwal’s Sons of the Soil
-      </h1>
-
-      <p class="subtitle">
-        Martyrs, Ghazis &amp; War Veterans
-      </p>
-
-      <p class="intro">
-        Dedicated to honouring the courage, sacrifices and services
-        of Bhagwal’s sons who served their community and country.
-        This section will preserve their legacy and military history
-        for future generations.
-      </p>
-
+      <p class="eyebrow">Bhagwal Heritage · Independent Historical Research</p>
+      <h1 id="page-title">Bhagwal’s Sons of the Soil</h1>
+      <p class="subtitle">Martyrs, Ghazis &amp; War Veterans</p>
+      <div class="intro">
+        <p><strong>Sons of the Soil – Martyrs &amp; War Heroes of Bhagwal</strong></p>
+        <p>Throughout history, the brave sons of Bhagwal (Kharian Tehsil, Gujrat) have served with distinction in major global and regional conflicts. While many veterans returned home as Ghazis, several laid down their lives in distant lands during World War I and World War II. This historical roll has been compiled from Commonwealth War Graves Commission (CWGC) records and local historical research to help preserve their legacy for future generations.</p>
+        <p class="urdu-copy" lang="ur"><strong>بھگوال کے سپوت – شہداء اور جنگی ہیروز</strong><br>تاریخ کے ہر نازک موڑ پر بھگوال (تحصیل کھاریاں، ضلع گجرات) کے بہادر سپوتوں نے عالمی اور علاقائی محاذوں پر خدمات انجام دیں۔ پہلی اور دوسری جنگِ عظیم میں جہاں کئی جوان غازی بن کر لوٹے، وہیں گاؤں کے ان عظیم سپوتوں نے دیارِ غیر میں جامِ شہادت نوش کیا۔ کامن ویلتھ وار گریوز کمیشن (CWGC) کے ریکارڈ اور تاریخی تحقیق سے حاصل کردہ یہ معلومات آنے والی نسلوں کے لیے محفوظ کی جا رہی ہیں۔</p>
+      </div>
+      <div class="courtesy">Historical records referenced with credit to the <a href="https://www.cwgc.org/" target="_blank" rel="noopener noreferrer">Commonwealth War Graves Commission (CWGC)</a></div>
     </section>
 
-    <h2 class="section-heading">Their Legacy</h2>
-
-    <section class="placeholder" aria-label="Historical records">
-
-      <div class="placeholder-mark" aria-hidden="true">
-        ✦
-      </div>
-
-      <h2>Historical Records &amp; Stories</h2>
-
-      <div class="heritage-note">
-
-        <h3>Historical Research in Progress</h3>
-
-        <p>
-          Historical research is currently underway to document
-          the military service and sacrifices of Bhagwal’s sons.
-          So far, records for <strong>ten individuals</strong>
-          have been identified through historical research.
-        </p>
-
-        <p>
-          We are currently awaiting final confirmation and the
-          necessary permissions before publishing their details.
-          Verified historical records, photographs and service
-          information will be uploaded in a future update,
-          INSHA ALLAH.
-        </p>
-
-        <p>
-          Our aim is to preserve their legacy with accuracy,
-          dignity and respect for future generations.
-        </p>
-
-      </div>
-
-      <div class="research-disclaimer">
-
-        <h3>Independent Research &amp; Community Contributions</h3>
-
-        <p>
-          This is an independent historical research initiative
-          undertaken for educational, cultural and community
-          heritage preservation purposes. It is not intended
-          for commercial use.
-        </p>
-
-        <p>
-          Anyone who has authentic historical records, documents,
-          photographs or verified information about Bhagwal’s
-          servicemen is welcome to share their contributions.
-        </p>
-
-        <p>
-          <strong>Contact:</strong>
-          <a href="mailto:info@bhagwal.pk">info@bhagwal.pk</a>
-        </p>
-
-      </div>
-
+    <section class="heritage-note" aria-labelledby="research-heading">
+      <h2 id="research-heading">About this historical archive</h2>
+      <p>This independent research project documents the military service and sacrifice of Bhagwal’s sons. The ten entries below include records associated with World War I, World War II and the immediate post-war period. The date and memorial details are shown as recorded in the historical material available for this project.</p>
+      <p>Our aim is to preserve this heritage with accuracy, dignity and respect. Where a record needs further family or local confirmation, additional evidence is welcome.</p>
     </section>
 
+    <h2 class="roll-heading">Historical Roll of Honour</h2>
+    <p class="roll-intro">Ten identified servicemen · Select a period to filter the records. Use the certificate links to open the corresponding PDF after you add the files to the website.</p>
+
+    <div class="filter-bar" role="group" aria-label="Filter historical records">
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Records (10)</button>
+      <button class="filter-btn" type="button" data-filter="ww1" aria-pressed="false">World War I (5)</button>
+      <button class="filter-btn" type="button" data-filter="ww2" aria-pressed="false">World War II (4)</button>
+      <button class="filter-btn" type="button" data-filter="postwar" aria-pressed="false">Post-war (1)</button>
+    </div>
+
+    <section class="martyrs-grid" aria-label="Bhagwal historical servicemen">
+      <article class="martyr-card" data-category="ww1">
+        <div>
+          <div class="card-top"><span class="war-badge ww1">World War I</span><span class="serial-num">#01</span></div>
+          <h3>Driver Khan Muhammad</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> 16442</li>
+            <li><strong>Unit:</strong> Royal Horse &amp; Field Artillery, Indian Army</li>
+            <li><strong>Date of Death:</strong> 06 May 1915</li>
+            <li><strong>Recorded Home:</strong> Baghwal, Gujrat, Punjab</li>
+            <li><strong>Memorial:</strong> Neuve-Chapelle Memorial, France (Panels 1 &amp; 2)</li>
+          </ul>
+        </div>
+        
+      </article>
+
+      <article class="martyr-card" data-category="ww1">
+        <div>
+          <div class="card-top"><span class="war-badge ww1">World War I</span><span class="serial-num">#02</span></div>
+          <h3>Naik Lal Khan</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> 456</li>
+            <li><strong>Unit:</strong> 67th Punjabis</li>
+            <li><strong>Date of Death:</strong> 28 April 1916</li>
+            <li><strong>Recorded Home:</strong> Bhagwal, Kharian, Gujrat, Punjab</li>
+            <li><strong>Memorial:</strong> Basra Memorial, Iraq (Panels 47 &amp; 66)</li>
+          </ul>
+        </div>
+       
+      </article>
+
+      <article class="martyr-card" data-category="ww1">
+        <div>
+          <div class="card-top"><span class="war-badge ww1">World War I</span><span class="serial-num">#03</span></div>
+          <h3>Lance Naik Muhammad Din</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> 5894</li>
+            <li><strong>Unit:</strong> 1st Battalion, 113th Indian Infantry</li>
+            <li><strong>Date of Death:</strong> 12 February 1917</li>
+            <li><strong>Recorded Home:</strong> Bhagwal, Kharian, Gujrat, Punjab</li>
+            <li><strong>Memorial:</strong> Basra Memorial, Iraq (Panel 49)</li>
+          </ul>
+        </div>
+       
+      </article>
+
+      <article class="martyr-card" data-category="ww1">
+        <div>
+          <div class="card-top"><span class="war-badge ww1">World War I</span><span class="serial-num">#04</span></div>
+          <h3>Sapper Nizam Din</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> 3421</li>
+            <li><strong>Unit:</strong> 1st King George's Own Sappers &amp; Miners</li>
+            <li><strong>Date of Death:</strong> 25 February 1917</li>
+            <li><strong>Recorded Home:</strong> Bagwal, Kharian, Gujrat, Punjab</li>
+            <li><strong>Memorial:</strong> Basra Memorial, Iraq (Panels 46 &amp; 66)</li>
+          </ul>
+        </div>
+       
+      </article>
+
+      <article class="martyr-card" data-category="ww1">
+        <div>
+          <div class="card-top"><span class="war-badge ww1">World War I</span><span class="serial-num">#05</span></div>
+          <h3>Sepoy Pahlwan Khan</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> 2120</li>
+            <li><strong>Unit:</strong> 69th Punjabis</li>
+            <li><strong>Date of Death:</strong> 26 May 1917</li>
+            <li><strong>Recorded Home:</strong> Bhagwal, Kharian, Gujrat, Punjab</li>
+            <li><strong>Memorial:</strong> Heliopolis (Aden) Memorial, Egypt</li>
+          </ul>
+        </div>
+       
+      </article>
+
+      <article class="martyr-card" data-category="ww2">
+        <div>
+          <div class="card-top"><span class="war-badge ww2">World War II</span><span class="serial-num">#06</span></div>
+          <h3>Gunner Muhammad Fazl</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> 50760</li>
+            <li><strong>Unit:</strong> 1 H.A.A. Regt., Hong Kong &amp; Singapore Royal Artillery</li>
+            <li><strong>Date of Death:</strong> 15 February 1942</li>
+            <li><strong>Recorded Home:</strong> Bhagwal, Gujrat, Pakistan</li>
+            <li><strong>Memorial:</strong> Singapore Memorial (Column 91)</li>
+          </ul>
+        </div>
+       
+      </article>
+
+      <article class="martyr-card" data-category="ww2">
+        <div>
+          <div class="card-top"><span class="war-badge ww2">World War II</span><span class="serial-num">#07</span></div>
+          <h3>Jemadar Nadir Khan</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> IO/11241</li>
+            <li><strong>Unit:</strong> 17 Field Coy., Royal Bombay Sappers &amp; Miners</li>
+            <li><strong>Date of Death:</strong> 18 February 1942</li>
+            <li><strong>Recorded Home:</strong> Bhagwal, Gujrat, Pakistan</li>
+            <li><strong>Memorial:</strong> Singapore Memorial (Column 167)</li>
+          </ul>
+        </div>
+       
+      </article>
+
+      <article class="martyr-card" data-category="ww2">
+        <div>
+          <div class="card-top"><span class="war-badge ww2">World War II</span><span class="serial-num">#08</span></div>
+          <h3>Gunner Muhammad Husain</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> AAA/15439</li>
+            <li><strong>Unit:</strong> 3 H.A.A. Battery, Royal Indian Artillery</li>
+            <li><strong>Date of Death:</strong> April 1944 (1–30 April 1944)</li>
+            <li><strong>Recorded Home:</strong> Bhagwal, Gujrat, Pakistan</li>
+            <li><strong>Memorial:</strong> Singapore Memorial (Column 150)</li>
+          </ul>
+
+      </article>
+
+      <article class="martyr-card" data-category="ww2">
+        <div>
+          <div class="card-top"><span class="war-badge ww2">World War II</span><span class="serial-num">#09</span></div>
+          <h3>Lance Naik Adalat Khan</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> 52093</li>
+            <li><strong>Unit:</strong> 47 Mule Coy., Royal Indian Army Service Corps</li>
+            <li><strong>Date of Death:</strong> 28 May 1944</li>
+            <li><strong>Recorded Home:</strong> Bhagwal, Gujrat, Pakistan</li>
+            <li><strong>Memorial:</strong> Rangoon Memorial, Myanmar (Face 76)</li>
+          </ul>
+        </div>
+        
+      </article>
+
+      <article class="martyr-card" data-category="postwar">
+        <div>
+          <div class="card-top"><span class="war-badge postwar">Post-war · 1946</span><span class="serial-num">#10</span></div>
+          <h3>Lance Naik Karam Khan</h3>
+          <ul class="martyr-details">
+            <li><strong>Service No:</strong> E/166750 (Age 23)</li>
+            <li><strong>Unit:</strong> 261 (I.W.T.) Operating Coy., Royal Indian Engineers</li>
+            <li><strong>Date of Death:</strong> 17 October 1946</li>
+            <li><strong>Family &amp; Home:</strong> Son of Sardar Khan &amp; Thandi, Bhagwal, Gujrat</li>
+            <li><strong>Memorial:</strong> Haroon Mosque Cemetery (Special Memorial)</li>
+          </ul>
+        </div>
+       
+      </article>
+    </section>
+
+    <section class="research-disclaimer">
+      <h2>Independent Research &amp; Community Contributions</h2>
+      <p>This is an independent historical research initiative undertaken for educational, cultural and community heritage-preservation purposes. It is not intended for commercial use and is not an official CWGC publication or an endorsement by CWGC.</p>
+      <p>Anyone with authentic historical records, documents, photographs or verified information about Bhagwal’s servicemen is welcome to contribute. Family corrections and additional context are especially appreciated.</p>
+    </section>
+
+<section class="family-privacy-notice">
+  <style>
+    .family-privacy-notice {
+      background: #eef7f6;
+      border-left: 4px solid #2c7a7b;
+      border-radius: 8px;
+      padding: 22px;
+      margin: 25px 0;
+      color: #344647;
+      line-height: 1.7;
+    }
+
+    .family-privacy-notice h3 {
+      color: #205e60;
+      font-size: 21px;
+      margin: 0 0 12px;
+    }
+
+    .family-privacy-notice p {
+      margin: 10px 0;
+      font-size: 15px;
+    }
+
+    .family-privacy-notice a {
+      color: #2c7a7b;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .family-privacy-notice a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <h3>Family Records &amp; Privacy Notice</h3>
+
+  <p>
+    For privacy and respect for the families, individual certificates and
+    personal family documents are not published publicly on this website.
+  </p>
+
+  <p>
+    Family members or authorised relatives who wish to access relevant
+    historical records or request further information may contact us at:
+  </p>
+
+  <p>
+    <a href="mailto:info@bhagwal.pk">info@bhagwal.pk</a>
+  </p>
+
+  <p>
+    All requests will be handled with respect for family privacy.
+  </p>
+</section>
+
+    <section class="source-note">
+      <strong>Historical records and commemorative certificates referenced with attribution to the Commonwealth War Graves Commission (CWGC).</strong><br>
+      ریکارڈز اور یادگاری سرٹیفکیٹس کے لیے کامن ویلتھ وار گریوز کمیشن (CWGC) کا حوالہ دیا گیا ہے۔<br>
+      <em>Historical spelling variants:</em> The village name appears in records as <strong>Bhagwal</strong>, <strong>Bagwal</strong> and <strong>Baghwal</strong>.<br>
+      <a href="https://www.cwgc.org/terms-and-conditions/hyperlinking-terms-and-conditions/" target="_blank" rel="noopener noreferrer">CWGC Hyperlinking Terms &amp; Conditions</a>
+      <p class="archive-credit">Compiled &amp; archived by Murshad87 for <a href="https://bhagwal.pk/">Bhagwal.pk</a> · Digital Village Heritage Initiative</p>
+    </section>
   </main>
 
   <footer>
-    <div class="footer-inner">
-      Bhagwal Village Portal · Kharian, Gujrat, Punjab, Pakistan
-    </div>
+    <div class="footer-inner">Bhagwal Village Portal · Kharian, Gujrat, Punjab, Pakistan</div>
   </footer>
 
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.martyr-card');
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const category = button.dataset.filter;
+
+          buttons.forEach((item) => {
+            const active = item === button;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+
+          cards.forEach((card) => {
+            card.hidden = category !== 'all' && card.dataset.category !== category;
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
