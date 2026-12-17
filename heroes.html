@@ -289,6 +289,451 @@
       </article>
     </section>
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap');
+
+#bhagwal-ghazi {
+  --ghazi-primary: #0f3d2e;
+  --ghazi-mid: #16523e;
+  --ghazi-accent: #1e3a8a;
+  --ghazi-bg: #f2f5f3;
+  --ghazi-border: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  color: #0f172a;
+  line-height: 1.6;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 12px;
+}
+
+#bhagwal-ghazi * {
+  box-sizing: border-box;
+}
+
+#bhagwal-ghazi .urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  line-height: 2.3;
+}
+
+#bhagwal-ghazi .ghazi-card {
+  background: #fff;
+  border: 1px solid #d5e0db;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(15,61,46,.12);
+}
+
+#bhagwal-ghazi .card-hero {
+  background: linear-gradient(135deg,#0f3d2e 0%,#16523e 58%,#1e3a8a 100%);
+  color: #fff;
+  padding: 28px 25px;
+}
+
+#bhagwal-ghazi .pill-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+#bhagwal-ghazi .pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.13);
+}
+
+#bhagwal-ghazi .pill-era {
+  color: #fde68a;
+}
+
+#bhagwal-ghazi .hero-titles h2 {
+  font-size: 26px;
+  line-height: 1.35;
+  color: #fff;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
+#bhagwal-ghazi .urdu-name {
+  font-size: 23px;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+#bhagwal-ghazi .regiment-strip {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  color: #d1fae5;
+  font-size: 13px;
+}
+
+#bhagwal-ghazi .card-content {
+  padding: 25px;
+}
+
+#bhagwal-ghazi .details-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+#bhagwal-ghazi .detail-tile {
+  background: #f8fafc;
+  border: 1px solid var(--ghazi-border);
+  border-radius: 13px;
+  padding: 14px;
+}
+
+#bhagwal-ghazi .detail-label {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 5px;
+}
+
+#bhagwal-ghazi .detail-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+#bhagwal-ghazi .sanad-section {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 15px;
+  padding: 17px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+#bhagwal-ghazi .sanad-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#bhagwal-ghazi .sanad-bar h3 {
+  font-size: 14px;
+  margin: 0;
+  color: #0f172a;
+}
+
+#bhagwal-ghazi .protected-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f3d2e;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 5px 10px;
+  border-radius: 30px;
+}
+
+#bhagwal-ghazi .sanad-image-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  cursor: zoom-in;
+}
+
+#bhagwal-ghazi .sanad-image-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+}
+
+#bhagwal-ghazi .image-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform: rotate(-25deg);
+  color: rgba(15,61,46,.20);
+  font-size: clamp(15px,3vw,25px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+#bhagwal-ghazi .archive-note {
+  background: linear-gradient(to right,#fdfbf7,#f8fafc);
+  border: 1px solid var(--ghazi-border);
+  border-left: 4px solid var(--ghazi-primary);
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 18px;
+}
+
+#bhagwal-ghazi .archive-note .urdu {
+  font-size: 15px;
+  color: #1f2937;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+#bhagwal-ghazi .credit-row {
+  font-size: 13px;
+  color: #334155;
+}
+
+#bhagwal-ghazi .credit-row strong {
+  color: var(--ghazi-primary);
+}
+
+#bhagwal-ghazi .card-footer {
+  background: #f8fafc;
+  padding: 15px 22px;
+  border-top: 1px solid var(--ghazi-border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+#bhagwal-ghazi .verified {
+  color: var(--ghazi-primary);
+  font-weight: 700;
+}
+
+#bhagwal-ghazi .lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(15,23,42,.95);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  cursor: zoom-out;
+}
+
+#bhagwal-ghazi .lightbox.open {
+  display: flex;
+}
+
+#bhagwal-ghazi .lightbox img {
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+#bhagwal-ghazi .lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  color: #fff;
+  font-size: 35px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+@media(max-width:600px) {
+  #bhagwal-ghazi {
+    padding: 7px;
+    margin: 18px auto;
+  }
+
+  #bhagwal-ghazi .card-hero {
+    padding: 21px 17px;
+  }
+
+  #bhagwal-ghazi .hero-titles h2 {
+    font-size: 21px;
+  }
+
+  #bhagwal-ghazi .urdu-name {
+    font-size: 19px;
+  }
+
+  #bhagwal-ghazi .card-content {
+    padding: 16px;
+  }
+
+  #bhagwal-ghazi .details-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  #bhagwal-ghazi .sanad-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #bhagwal-ghazi .card-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+</style>
+
+<section id="bhagwal-ghazi">
+  <article class="ghazi-card">
+
+    <header class="card-hero">
+      <div class="pill-row">
+        <span class="pill pill-era">World War I (1914–1919)</span>
+        <span class="pill">Ghazi • Returned with Honour</span>
+      </div>
+
+      <div class="hero-titles">
+        <h2>Ghazi Lance Naik Muhammad Khan</h2>
+        <div class="urdu urdu-name">غازی لانس نائیک محمد خان</div>
+      </div>
+
+      <div class="regiment-strip">
+        Service No. 7162 • 3rd Sappers and Miners
+        (British Indian Army)
+      </div>
+    </header>
+
+    <div class="card-content">
+
+      <section class="details-grid">
+
+        <div class="detail-tile">
+          <div class="detail-label">Official Honour</div>
+          <div class="detail-value">
+            Viceroy's Sanad for Distinguished Service
+          </div>
+        </div>
+
+        <div class="detail-tile">
+          <div class="detail-label">Date & Place of Issue</div>
+          <div class="detail-value">
+            20 July 1920 • Simla
+          </div>
+        </div>
+
+        <div class="detail-tile">
+          <div class="detail-label">Issuing Authority</div>
+          <div class="detail-value">
+            Maj.-Gen. A. H. Bingley
+            (Army Department, Government of India)
+          </div>
+        </div>
+
+        <div class="detail-tile">
+          <div class="detail-label">Recorded Home</div>
+          <div class="detail-value">
+            Bhagwal, Kharian Tehsil, Gujrat
+          </div>
+        </div>
+
+      </section>
+
+      <section class="sanad-section">
+        <div class="sanad-bar">
+          <h3>1920 Viceroy's Sanad (Original Archive)</h3>
+          <span class="protected-badge">
+            View Only • Tap to Enlarge
+          </span>
+        </div>
+
+        <div class="sanad-image-wrap" id="bhagwalSanadTrigger">
+          <img
+            id="bhagwalSanadImage"
+           src="https://raw.githubusercontent.com/Murshad87/Bhagwal/refs/heads/feature/admin-dashboard/sanad-7162.webp"
+            alt="Original 1920 Viceroy's Sanad of Lance Naik Muhammad Khan"
+            loading="lazy"
+          />
+          <div class="image-watermark">
+            BHAGWAL.PK ARCHIVE • VIEW ONLY
+          </div>
+        </div>
+      </section>
+
+      <section class="archive-note">
+        <p class="urdu">
+          غازی لانس نائیک محمد خان (نمبر 7162) نے جنگِ عظیم اول
+          میں تھرڈ سیپرز اینڈ مائنرز رجمنٹ کی جانب سے نمایاں
+          خدمات سرانجام دیں، جس کے اعتراف میں وائسرائے ہند کی
+          طرف سے 20 جولائی 1920 کو شملہ سے اعزازی سند جاری کی گئی۔
+        </p>
+
+        <div class="credit-row">
+          <strong>Archive Credit:</strong>
+          Published with the kind permission of his grandson,
+          <strong>Malik Rehman Awan.</strong>
+          <br>
+          <em>
+            For online viewing only; reproduction or downloading
+            is restricted.
+          </em>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="card-footer">
+      <span class="verified">✓ Verified Historical Record</span>
+      <span>Bhagwal.pk — Sons of the Soil</span>
+    </footer>
+
+  </article>
+
+  <div class="lightbox" id="bhagwalSanadLightbox">
+    <button class="lightbox-close" type="button"
+      aria-label="Close">&times;</button>
+   <img
+  src="https://raw.githubusercontent.com/Murshad87/Bhagwal/refs/heads/feature/admin-dashboard/sanad-7162.webp"
+  alt="Enlarged historical Sanad">
+      alt="Enlarged historical Sanad">
+  </div>
+
+</section>
+
+<script>
+(function () {
+  const section = document.getElementById('bhagwal-ghazi');
+  if (!section) return;
+
+  const trigger = section.querySelector('#bhagwalSanadTrigger');
+  const lightbox = section.querySelector('#bhagwalSanadLightbox');
+  const close = section.querySelector('.lightbox-close');
+
+  if (!trigger || !lightbox) return;
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+  }
+
+  trigger.addEventListener('click', function () {
+    lightbox.classList.add('open');
+  });
+
+  close.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+})();
+</script>
+
     <section class="research-disclaimer">
       <h2>Independent Research &amp; Community Contributions</h2>
       <p>This is an independent historical research initiative undertaken for educational, cultural and community heritage-preservation purposes. It is not intended for commercial use.</p>
