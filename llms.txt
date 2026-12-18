@@ -1,0 +1,17 @@
+# Bhagwal.pk – Digital Village Portal
+
+> Official community portal for Bhagwal (بھگوال), Union Council 43, Kharian Tehsil, Gujrat District, Punjab, Pakistan. Developed and maintained by Murshad87 (Digital Village Initiative).
+
+## Main Portal Pages
+- [Home & Village Fact Sheet](https://bhagwal.pk/): Census demographics, administrative codes, landmarks, and community updates.
+- [Blood Donors & Emergency Alerts](https://bhagwal.pk): Volunteer blood donor registry and instant community alerts.
+- [Local Business Directory](https://bhagwal.pk): Shops, clinics, schools, and local services in Bhagwal.
+- [Village Photo Gallery](https://bhagwal.pk): Photographs of mosques, fields, heritage sites, and daily life.
+- [Al-Quran Al-Kareem](https://bhagwal.pk): Complete Arabic Quran with Urdu translation and audio recitation.
+- [Privacy Policy](https://bhagwal.pk): Visitor privacy, push notification, and submission terms.
+- [Disclaimer](https://bhagwal.pk): Community directory and informational terms.
+
+## Tribute Bhagwal.pk Subdomains
+- [Jamia Masjid Gulzar-e-Madina](https://jamiamasjidgulzaremadina.bhagwal.pk/): Central mosque prayer timings, Jummah schedule.
+- [Masjid Abbas (RA)](https://masjidabbas.bhagwal.pk/): Prayer times, Azan alerts, and community guidance on Golra Hashim Road Bhagwal.
+- [Govt Boys High School Bhagwal](https://govtboyshighschool.bhagwal.pk/): Alumni tribute and directory of schools in Bhagwal (est. 1927).
